@@ -3,18 +3,23 @@ import Layout from '../layouts/Layout.astro';
 import HeaderLanding from "../components/landing/header"
 import CategoriesSection from "../components/landing/categories"
 import ContentSection from "../components/landing/content"
-import BasicSection from "../components/landing/starterPack"
+import PricingSection from "../components/landing/pricing"
+import FaqSection from "../components/landing/faq"
 import TestimonialSection from "../components/landing/testimonials"
 import FooterSection from "../components/landing/footer"
 ---
 
-<Layout title="Landing Page">
+<Layout
+  title="Venubok — Farmhouse & Venue Management"
+  metaDescription="Slot-based farmhouse booking calendar, split-payment ledger, caretaker cash settlements, operational expenses, and branded PDF invoices."
+>
 	<main>
     <HeaderLanding client:only="react" />
     <CategoriesSection client:only="react" />
     <ContentSection client:only="react" />
-    <BasicSection client:only="react" />
-    <TestimonialSection client:only="react" />
+    <PricingSection client:only="react" />
+    <FaqSection client:only="react" />
+    {/* <TestimonialSection client:only="react" /> */}
     <FooterSection client:only="react" />
   </main>
 </Layout>

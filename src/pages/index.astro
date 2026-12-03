@@ -1,33 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HeaderPresentation from "../components/presentation/header"
-import FeaturePresentation from "../components/presentation/feature"
-import LogosPresentation from "../components/presentation/logos"
-import DevFreePresentation from "../components/presentation/developerFree"
-import PalettePresentationFree from "../components/presentation/palette"
-import CodePresentation from "../components/presentation/code"
-import FreeToProPresentation from "../components/presentation/freeToPro"
-import AstroPresentation from "../components/presentation/astro"
-import PagesFreePresentation from "../components/presentation/pagesFree"
-import GithubPresentation from "../components/presentation/github"
-import PricingPresentation from "../components/presentation/pricing"
-import FooterFreePresentation from "../components/presentation/footerFree"
-
+import HeaderLanding from "../components/landing/header"
+import CategoriesSection from "../components/landing/categories"
+import ContentSection from "../components/landing/content"
+import PricingSection from "../components/landing/pricing"
+import FaqSection from "../components/landing/faq"
+import TestimonialSection from "../components/landing/testimonials"
+import FooterSection from "../components/landing/footer"
 ---
 
-<Layout title="Presentation Page">
+<Layout
+  title="Venubok — Farmhouse & Venue Management"
+  metaDescription="Slot-based farmhouse booking calendar, split-payment ledger, caretaker cash settlements, operational expenses, and branded PDF invoices."
+>
 	<main>
-    <HeaderPresentation client:only="react" />
-    <FeaturePresentation client:only="react" />
-    <LogosPresentation client:only="react" />
-    <DevFreePresentation client:only="react" />
-    <PalettePresentationFree client:only="react" />
-    <CodePresentation client:only="react" />
-    <FreeToProPresentation client:only="react" />
-    <AstroPresentation client:only="react" />
-    <PagesFreePresentation client:only="react" />
-    <PricingPresentation client:only="react" />
-    <GithubPresentation client:only="react" />
-    <FooterFreePresentation client:only="react" />
+    <HeaderLanding client:only="react" />
+    <CategoriesSection client:only="react" />
+    <ContentSection client:only="react" />
+    <PricingSection client:only="react" />
+    <FaqSection client:only="react" />
+    {/* <TestimonialSection client:only="react" /> */}
+    <FooterSection client:only="react" />
   </main>
 </Layout>
