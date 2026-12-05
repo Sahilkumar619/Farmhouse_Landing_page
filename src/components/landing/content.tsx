@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import {
   ExclamationTriangleIcon,
   LockClosedIcon,
@@ -35,17 +35,16 @@ const ROW_TWO_PILLS: MarqueePill[] = [
 function PillGroup({
   pills,
   hidden = false,
-  groupRef,
 }: {
   pills: MarqueePill[];
   hidden?: boolean;
-  groupRef?: React.RefObject<HTMLDivElement>;
 }) {
   return (
     <div
-      ref={groupRef}
       aria-hidden={hidden}
-      className="flex shrink-0 items-center gap-2.5 pr-2.5 sm:gap-3 sm:pr-3"
+      className={`venubok-marquee-group flex shrink-0 items-center gap-2.5 pr-2.5 sm:gap-3 sm:pr-3 ${
+        hidden ? "venubok-marquee-dup" : ""
+      }`}
     >
       {pills.map((pill) => (
         <div
@@ -71,59 +70,25 @@ function PillGroup({
 function MarqueeRow({
   pills,
   direction,
-  speedPxPerSec,
-  pausedRef,
 }: {
   pills: MarqueePill[];
   direction: "left" | "right";
-  speedPxPerSec: number;
-  pausedRef: React.MutableRefObject<boolean>;
 }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const firstGroupRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let frameId = 0;
-    let lastTime = performance.now();
-    let progress = 0;
-
-    const tick = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      const track = trackRef.current;
-      const firstGroup = firstGroupRef.current;
-
-      if (track && firstGroup) {
-        const halfWidth = firstGroup.offsetWidth;
-        if (halfWidth > 0) {
-          if (!pausedRef.current) {
-            progress = (progress + speedPxPerSec * dt) % halfWidth;
-          }
-          const x = direction === "left" ? -progress : -(halfWidth - progress);
-          track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
-        }
-      }
-
-      frameId = window.requestAnimationFrame(tick);
-    };
-
-    frameId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frameId);
-  }, [direction, speedPxPerSec, pausedRef]);
-
   return (
     <div className="relative flex overflow-hidden py-1">
-      <div ref={trackRef} className="flex w-max items-center will-change-transform">
-        <PillGroup pills={pills} groupRef={firstGroupRef} />
+      <div
+        className={`venubok-marquee-track flex w-max items-center will-change-transform ${
+          direction === "left" ? "venubok-marquee-left" : "venubok-marquee-right"
+        }`}
+      >
+        <PillGroup pills={pills} />
         <PillGroup pills={pills} hidden />
       </div>
     </div>
   );
 }
 
-export function HeroSectionFour() {
-  const marqueePausedRef = useRef(false);
+export function WorkflowSection() {
 
   return (
     <section
@@ -141,7 +106,7 @@ export function HeroSectionFour() {
           <div className="md:col-span-5">
             <p className="text-sm leading-relaxed text-[#4B5563] sm:text-[15px]">
               Bookings, money, invoices and guest messages, built around how
-              farmhouses, lawns, and event venues actually work.
+              lawns, banquet halls, and event venues actually work.
             </p>
           </div>
         </div>
@@ -149,7 +114,10 @@ export function HeroSectionFour() {
         {/* 4-Card Asymmetric Bento Grid */}
         <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-12">
           {/* Card 01: Bookings */}
-          <div className="flex flex-col justify-between gap-6 rounded-3xl bg-[#11241E] p-6 text-white sm:p-8 md:col-span-7 lg:flex-row lg:items-center">
+          <div
+            id="workflow-bookings"
+            className="scroll-mt-28 flex flex-col justify-between gap-6 rounded-3xl bg-[#11241E] p-6 text-white sm:p-8 md:col-span-7 lg:flex-row lg:items-center"
+          >
             <div className="max-w-xs">
               <p className="text-[11px] font-semibold tracking-wide text-[#5EEAD4]">
                 01 · Bookings
@@ -180,13 +148,16 @@ export function HeroSectionFour() {
           </div>
 
           {/* Card 02: Money */}
-          <div className="flex flex-col justify-between gap-6 rounded-3xl bg-[#16a394] p-6 text-white sm:p-8 md:col-span-5">
+          <div
+            id="workflow-ledger"
+            className="scroll-mt-28 flex flex-col justify-between gap-6 rounded-3xl bg-[#16a394] p-6 text-white sm:p-8 md:col-span-5"
+          >
             <div>
               <p className="text-[11px] font-semibold tracking-wide text-[#CCFBF1]">
                 02 · Money
               </p>
               <h3 className="mt-2.5 text-xl font-bold leading-snug tracking-tight text-white sm:text-2xl">
-                Know where every rupee is
+                Know where every payment goes
               </h3>
               <p className="mt-2.5 text-xs leading-relaxed text-[#E6F6F4] sm:text-sm">
                 Advance, balance and refund by cash, bank or online, with who
@@ -196,14 +167,17 @@ export function HeroSectionFour() {
 
             <div className="flex items-center justify-between rounded-xl bg-[#11241E] px-4 py-3 text-xs shadow-sm">
               <span className="font-semibold text-white">
-                Caretaker -&gt; Owner
+                Caretaker → Owner
               </span>
               <span className="font-semibold text-[#5EEAD4]">Settled</span>
             </div>
           </div>
 
           {/* Card 03: Invoices */}
-          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[#E5E7EB] bg-white p-6 text-[#111827] shadow-[0_1px_3px_rgba(17,24,39,0.04)] sm:flex-row sm:items-center sm:p-8 md:col-span-6">
+          <div
+            id="workflow-invoices"
+            className="scroll-mt-28 flex flex-col justify-between gap-6 rounded-3xl border border-[#E5E7EB] bg-white p-6 text-[#111827] shadow-[0_1px_3px_rgba(17,24,39,0.04)] sm:flex-row sm:items-center sm:p-8 md:col-span-6"
+          >
             <div className="max-w-xs">
               <p className="text-[11px] font-semibold tracking-wide text-[#0F7A6E]">
                 03 · Invoices
@@ -233,7 +207,10 @@ export function HeroSectionFour() {
           </div>
 
           {/* Card 04: WhatsApp */}
-          <div className="flex flex-col justify-between gap-6 rounded-3xl bg-[#11241E] p-6 text-white sm:flex-row sm:items-center sm:p-8 md:col-span-6">
+          <div
+            id="workflow-whatsapp"
+            className="scroll-mt-28 flex flex-col justify-between gap-6 rounded-3xl bg-[#11241E] p-6 text-white sm:flex-row sm:items-center sm:p-8 md:col-span-6"
+          >
             <div className="max-w-xs">
               <p className="text-[11px] font-semibold tracking-wide text-[#5EEAD4]">
                 04 · WhatsApp
@@ -267,21 +244,7 @@ export function HeroSectionFour() {
             </p>
           </div>
 
-          <div
-            className="relative space-y-2.5 overflow-hidden"
-            onMouseEnter={() => {
-              marqueePausedRef.current = true;
-            }}
-            onMouseLeave={() => {
-              marqueePausedRef.current = false;
-            }}
-            onTouchStart={() => {
-              marqueePausedRef.current = true;
-            }}
-            onTouchEnd={() => {
-              marqueePausedRef.current = false;
-            }}
-          >
+          <div className="venubok-marquee relative space-y-2.5 overflow-hidden">
             {/* Left & right soft edge fades */}
             <div
               aria-hidden="true"
@@ -292,18 +255,8 @@ export function HeroSectionFour() {
               className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent sm:w-20"
             />
 
-            <MarqueeRow
-              pills={ROW_ONE_PILLS}
-              direction="left"
-              speedPxPerSec={42}
-              pausedRef={marqueePausedRef}
-            />
-            <MarqueeRow
-              pills={ROW_TWO_PILLS}
-              direction="right"
-              speedPxPerSec={36}
-              pausedRef={marqueePausedRef}
-            />
+            <MarqueeRow pills={ROW_ONE_PILLS} direction="left" />
+            <MarqueeRow pills={ROW_TWO_PILLS} direction="right" />
           </div>
         </div>
       </div>
@@ -311,4 +264,4 @@ export function HeroSectionFour() {
   );
 }
 
-export default HeroSectionFour;
+export default WorkflowSection;

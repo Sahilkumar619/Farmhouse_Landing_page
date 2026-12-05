@@ -2,9 +2,14 @@
 export interface Props {
   title: string;
   metaDescription?: string;
+  noindex?: boolean;
 }
 
-const { title, metaDescription } = Astro.props;
+const { title, metaDescription, noindex = false } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+const siteOrigin = Astro.site ?? new URL("https://venubok.me");
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
+const ogImageURL = new URL(`${baseUrl}og-image.png`, siteOrigin);
 ---
 
 <!DOCTYPE html>
@@ -12,52 +17,111 @@ const { title, metaDescription } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" href={`${baseUrl}favicon.ico`} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${baseUrl}favicon-32x32.png`} />
+    <link rel="icon" type="image/png" sizes="16x16" href={`${baseUrl}favicon-16x16.png`} />
+    <link rel="apple-touch-icon" href={`${baseUrl}apple-touch-icon.png`} />
+    <meta name="theme-color" content="#16a394" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Noto+Sans:300,400,500,600,700,800|PT+Mono:300,400,500,600,700"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-    <title>{title}</title>
-    <meta name="description" content={metaDescription} />
-    <meta name="generator" content={Astro.generator} />
-    <!-- TODO: update canonical URL -->
-    <link rel="canonical" href="https://www.creative-tim.com/astro/" />
-    <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-NKDMSK6");
-    </script>
-    <!-- End Google Tag Manager -->
-  </head>
-  <body class="overflow-x-hidden">
-    <!-- Google Tag Manager (noscript) -->
     <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-NKDMSK6"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden">
-      </iframe>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      />
     </noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    <title>{title}</title>
+    {metaDescription && <meta name="description" content={metaDescription} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL.toString()} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Venubok" />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:title" content={title} />
+    {metaDescription && <meta property="og:description" content={metaDescription} />}
+    <meta property="og:image" content={ogImageURL.toString()} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Venubok — Multi-Venue Booking & Operations" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {metaDescription && <meta name="twitter:description" content={metaDescription} />}
+    <meta name="twitter:image" content={ogImageURL.toString()} />
+  </head>
+  <body class="overflow-x-hidden font-sans antialiased">
     <slot />
   </body>
-  <script
-    src="https://kit.fontawesome.com/349ee9c857.js"
-    crossOrigin="anonymous"
-  ></script>
 </html>
 <style is:global>
+  html {
+    scroll-behavior: smooth;
+  }
+
   code {
-    font-family: Menlo, Monaco, Lucida Console, Liberation Mono,
-      DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
+    font-family: "JetBrains Mono", Menlo, Monaco, Lucida Console,
+      Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New,
+      monospace;
+  }
+
+  @keyframes venubok-marquee-left {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes venubok-marquee-right {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .venubok-marquee-left {
+    animation: venubok-marquee-left 34s linear infinite;
+  }
+
+  .venubok-marquee-right {
+    animation: venubok-marquee-right 38s linear infinite;
+  }
+
+  .venubok-marquee:hover .venubok-marquee-track,
+  .venubok-marquee:focus-within .venubok-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .venubok-marquee-track {
+      animation: none !important;
+      transform: none !important;
+      width: auto !important;
+    }
+
+    .venubok-marquee-group {
+      flex-wrap: wrap;
+    }
+
+    .venubok-marquee-dup {
+      display: none;
+    }
   }
 </style>

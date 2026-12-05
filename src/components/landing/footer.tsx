@@ -11,11 +11,10 @@ const navFooterLinks = [
 ];
 
 const contactFooterLinks = [
-  { label: "Email: [ADD CONTACT EMAIL]", href: "mailto:[ADD CONTACT EMAIL]" },
-  { label: "Phone: [ADD PHONE NUMBER]", href: "tel:[ADD PHONE NUMBER]" },
+  { label: "support@venubok.me", href: "mailto:support@venubok.me" },
 ];
 
-export function FooterTwo() {
+export function FooterSection() {
   return (
     <footer id="contact" className="scroll-mt-24 bg-[#F3FAF9]">
       <div className="overflow-hidden rounded-t-3xl bg-white pt-14 text-center sm:pt-20">
@@ -25,7 +24,7 @@ export function FooterTwo() {
           </h2>
           <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#4B5563] sm:text-sm">
             Venubok keeps slot bookings, staff cash, expenses, and guest
-            invoices organized across farmhouses and event venues.
+            invoices organized across all your venues and properties.
           </p>
 
           <div className="mt-6">
@@ -37,7 +36,7 @@ export function FooterTwo() {
             </a>
           </div>
 
-          <nav className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#111827] sm:mt-10 sm:gap-x-6">
+          <nav aria-label="Footer navigation" className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#111827] sm:mt-10 sm:gap-x-6">
             {navFooterLinks.map((link) => (
               <a
                 key={link.label}
@@ -62,7 +61,7 @@ export function FooterTwo() {
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#6B7280]">
-            <a href="[ADD TERMS URL]" className="py-1 hover:text-[#111827]">
+            <a href={`${import.meta.env.BASE_URL}legal`} className="py-1 hover:text-[#111827]">
               Privacy Policy &amp; Terms
             </a>
             <span>·</span>
@@ -84,4 +83,4 @@ export function FooterTwo() {
   );
 }
 
-export default FooterTwo;
+export default FooterSection;

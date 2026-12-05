@@ -10,8 +10,8 @@ const faqGroups = [
         a: "Each booking is assigned to a specific date and time slot—morning, evening, or full day—with built-in conflict checks so overlapping shifts on the same property cannot be double-booked.",
       },
       {
-        q: "Can I manage multiple farmhouses or event venues from one login?",
-        a: "Yes. Venubok supports farmhouses, lawns, banquet halls, and private venues—you can switch between properties inside one workspace and view bookings across venues on a combined calendar.",
+        q: "Can I manage multiple properties or event venues from one login?",
+        a: "Yes. Venubok supports lawns, banquet halls, marquees, resorts, and private venues—you can switch between properties inside one workspace and view bookings across venues on a combined calendar.",
       },
       {
         q: "Can I attach extra services like BBQ or generator backup to a booking?",
@@ -61,7 +61,7 @@ export function FaqSection() {
             <p className="mt-3 text-sm text-[#4B5563]">
               If you can&apos;t find what you&apos;re looking for,{" "}
               <a
-                href="mailto:[ADD CONTACT EMAIL]"
+                href="mailto:support@venubok.me"
                 className="text-[#16a394] underline underline-offset-4 hover:text-[#128579]"
               >
                 get in touch
@@ -92,6 +92,7 @@ export function FaqSection() {
                         <button
                           type="button"
                           aria-expanded={isOpen}
+                          aria-controls={`faq-panel-${key}`}
                           onClick={() => setOpenKey(isOpen ? null : key)}
                           className="flex min-h-[44px] w-full items-center justify-between gap-4 py-1 text-left text-sm font-medium text-[#111827]"
                         >
@@ -103,7 +104,10 @@ export function FaqSection() {
                           />
                         </button>
                         {isOpen && (
-                          <p className="mt-1 border-l-2 border-[#16a394] pl-3 pb-1.5 pr-2 text-xs leading-relaxed text-[#4B5563] sm:pr-4">
+                          <p
+                            id={`faq-panel-${key}`}
+                            className="mt-1 border-l-2 border-[#16a394] pl-3 pb-1.5 pr-2 text-xs leading-relaxed text-[#4B5563] sm:pr-4"
+                          >
                             {item.a}
                           </p>
                         )}

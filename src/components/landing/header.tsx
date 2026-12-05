@@ -33,6 +33,20 @@ const heroHighlights = [
 ];
 
 type PreviewTab = "bookings" | "ledger" | "invoices";
+type SlotFilter = "all" | "morning" | "evening" | "full-day";
+
+const SLOT_FILTER_ORDER: SlotFilter[] = ["all", "morning", "evening", "full-day"];
+const SLOT_FILTER_LABELS: Record<SlotFilter, string> = {
+  all: "All slots",
+  morning: "Morning",
+  evening: "Evening",
+  "full-day": "Full-day",
+};
+const SLOT_FILTER_PREFIX: Record<Exclude<SlotFilter, "all">, string> = {
+  morning: "SLOT-M",
+  evening: "SLOT-E",
+  "full-day": "SLOT-F",
+};
 
 const boardColumns = [
   {
@@ -107,9 +121,31 @@ const boardColumns = [
   },
 ];
 
-export function HeroSectionTwo() {
+export function HeroSection() {
   const [activeTab, setActiveTab] = useState<PreviewTab>("bookings");
   const [mobileStatus, setMobileStatus] = useState<string>("Confirmed");
+  const [slotFilter, setSlotFilter] = useState<SlotFilter>("all");
+
+  const cycleSlotFilter = () => {
+    setSlotFilter((prev) => {
+      const idx = SLOT_FILTER_ORDER.indexOf(prev);
+      return SLOT_FILTER_ORDER[(idx + 1) % SLOT_FILTER_ORDER.length];
+    });
+  };
+
+  const filteredColumns = boardColumns.map((col) => {
+    const items =
+      slotFilter === "all"
+        ? col.items
+        : col.items.filter((item) =>
+            item.code.startsWith(SLOT_FILTER_PREFIX[slotFilter])
+          );
+    return {
+      ...col,
+      items,
+      count: items.length,
+    };
+  });
 
   return (
     <header className="bg-gradient-to-b from-[#EDF7F6] via-[#F7FCFB] to-white pt-3 pb-12 sm:pt-4 sm:pb-16">
@@ -120,12 +156,12 @@ export function HeroSectionTwo() {
         <div className="grid items-start gap-8 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h1 className="max-w-xl text-3xl font-semibold tracking-tight text-[#111827] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
-              Venubok for farmhouse &amp; venue operations
+              Venubok for event &amp; venue operations
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-[#4B5563] sm:mt-5 sm:text-lg">
-              Manage morning, evening, and full-day bookings across farmhouses,
-              lawns, and event venues—track cash or bank advances and close
-              monthly staff accounts in one place.
+              Manage morning, evening, and full-day bookings across lawns,
+              banquet halls, and event venues—track cash or bank advances and
+              close monthly staff accounts in one place.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <a
@@ -150,9 +186,9 @@ export function HeroSectionTwo() {
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-[#111827]">
+                  <p className="text-sm font-semibold text-[#111827]">
                     {title}
-                  </h2>
+                  </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-[#6B7280]">
                     {desc}
                   </p>
@@ -169,11 +205,19 @@ export function HeroSectionTwo() {
             <div className="flex min-w-0 items-center gap-4">
               <div className="flex min-w-0 items-center gap-2 text-xs font-semibold text-[#111827]">
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#16a394]" />
-                <span className="truncate">Palm Grove Farmhouse</span>
+                <span className="truncate">Palm Grove Gardens</span>
               </div>
-              <div className="hidden items-center gap-1 text-xs text-[#6B7280] sm:flex">
+              <div
+                role="tablist"
+                aria-label="Workspace preview views"
+                className="hidden items-center gap-1 text-xs text-[#6B7280] sm:flex"
+              >
                 <button
+                  id="preview-tab-bookings"
                   type="button"
+                  role="tab"
+                  aria-selected={activeTab === "bookings"}
+                  aria-controls="preview-panel-bookings"
                   onClick={() => setActiveTab("bookings")}
                   className={`rounded-md px-2.5 py-1 font-medium transition-colors ${activeTab === "bookings"
                       ? "bg-[#E6F6F4] text-[#0F7A6E]"
@@ -183,7 +227,11 @@ export function HeroSectionTwo() {
                   Bookings
                 </button>
                 <button
+                  id="preview-tab-ledger"
                   type="button"
+                  role="tab"
+                  aria-selected={activeTab === "ledger"}
+                  aria-controls="preview-panel-ledger"
                   onClick={() => setActiveTab("ledger")}
                   className={`rounded-md px-2.5 py-1 font-medium transition-colors ${activeTab === "ledger"
                       ? "bg-[#E6F6F4] text-[#0F7A6E]"
@@ -193,7 +241,11 @@ export function HeroSectionTwo() {
                   Staff Ledger
                 </button>
                 <button
+                  id="preview-tab-invoices"
                   type="button"
+                  role="tab"
+                  aria-selected={activeTab === "invoices"}
+                  aria-controls="preview-panel-invoices"
                   onClick={() => setActiveTab("invoices")}
                   className={`rounded-md px-2.5 py-1 font-medium transition-colors ${activeTab === "invoices"
                       ? "bg-[#E6F6F4] text-[#0F7A6E]"
@@ -205,45 +257,83 @@ export function HeroSectionTwo() {
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <span className="hidden items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-medium text-[#4B5563] sm:inline-flex">
-                <FunnelIcon className="h-3 w-3" />
-                All slots
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-md bg-[#16a394] px-2.5 py-1 text-[11px] font-medium text-white">
+              {activeTab === "bookings" && (
+                <button
+                  type="button"
+                  onClick={cycleSlotFilter}
+                  title="Filter bookings by slot"
+                  className={`hidden items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors sm:inline-flex ${
+                    slotFilter === "all"
+                      ? "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F9FAFB]"
+                      : "border-[#16a394]/40 bg-[#E6F6F4] text-[#0F7A6E]"
+                  }`}
+                >
+                  <FunnelIcon className="h-3 w-3" />
+                  {SLOT_FILTER_LABELS[slotFilter]}
+                </button>
+              )}
+              <a
+                href="https://app.venubok.me/auth/register"
+                className="inline-flex items-center gap-1 rounded-md bg-[#16a394] px-2.5 py-1 text-[11px] font-medium text-white transition-colors hover:bg-[#128579]"
+              >
                 <PlusIcon className="h-3 w-3" />
                 New booking
-              </span>
+              </a>
             </div>
           </div>
 
           {/* Mobile Tab Bar */}
-          <div className="grid grid-cols-3 gap-1 border-b border-[#E5E7EB] bg-white px-3 py-2 text-xs sm:hidden">
+          <div
+            role="tablist"
+            aria-label="Workspace preview views"
+            className="grid grid-cols-3 gap-1 border-b border-[#E5E7EB] bg-white px-3 py-2 text-xs sm:hidden"
+          >
             {(["bookings", "ledger", "invoices"] as const).map((tab) => (
               <button
                 key={tab}
+                id={`preview-tab-mobile-${tab}`}
                 type="button"
+                role="tab"
+                aria-selected={activeTab === tab}
+                aria-controls={`preview-panel-${tab}`}
                 onClick={() => setActiveTab(tab)}
-                className={`min-h-[38px] rounded-md px-2 py-1.5 text-center font-medium capitalize ${activeTab === tab
+                className={`min-h-[38px] rounded-md px-2 py-1.5 text-center font-medium ${activeTab === tab
                     ? "bg-[#E6F6F4] text-[#0F7A6E]"
                     : "text-[#6B7280]"
                   }`}
               >
-                {tab === "ledger" ? "Staff Ledger" : tab}
+                {tab === "bookings"
+                  ? "Bookings"
+                  : tab === "ledger"
+                    ? "Staff Ledger"
+                    : "Invoices"}
               </button>
             ))}
           </div>
 
           {/* Workspace Body */}
           {activeTab === "bookings" && (
-            <div className="bg-[#F9FAFB] p-3.5 sm:p-5">
+            <div
+              id="preview-panel-bookings"
+              role="tabpanel"
+              aria-labelledby="preview-tab-bookings"
+              className="bg-[#F9FAFB] p-3.5 sm:p-5"
+            >
               {/* Mobile Status Filter Pills */}
-              <div className="mb-3 flex items-center gap-2 overflow-x-auto pb-1 md:hidden">
-                {boardColumns.map((col) => {
+              <div
+                role="tablist"
+                aria-label="Booking status filter"
+                className="mb-3 flex items-center gap-2 overflow-x-auto pb-1 md:hidden"
+              >
+                {filteredColumns.map((col) => {
                   const isSelected = mobileStatus === col.status;
                   return (
                     <button
                       key={col.status}
                       type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      aria-controls={`status-col-${col.status.toLowerCase()}`}
                       onClick={() => setMobileStatus(col.status)}
                       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${isSelected
                           ? "bg-[#16a394] text-white"
@@ -255,7 +345,7 @@ export function HeroSectionTwo() {
                           }`}
                       />
                       <span>{col.status}</span>
-                      <span className={isSelected ? "text-white/80" : "text-[#9CA3AF]"}>
+                      <span className={isSelected ? "text-white" : "text-[#6B7280]"}>
                         {col.count}
                       </span>
                     </button>
@@ -264,9 +354,10 @@ export function HeroSectionTwo() {
               </div>
 
               <div className="grid gap-4 md:grid-cols-3">
-                {boardColumns.map((col) => (
+                {filteredColumns.map((col) => (
                   <div
                     key={col.status}
+                    id={`status-col-${col.status.toLowerCase()}`}
                     className={`space-y-2.5 ${mobileStatus === col.status ? "block" : "hidden md:block"
                       }`}
                   >
@@ -274,34 +365,40 @@ export function HeroSectionTwo() {
                       <div className="flex items-center gap-2 text-xs font-semibold text-[#111827]">
                         <span className={`h-2 w-2 rounded-full ${col.dot}`} />
                         <span>{col.status}</span>
-                        <span className="text-[#9CA3AF]">{col.count}</span>
+                        <span className="text-[#6B7280]">{col.count}</span>
                       </div>
                     </div>
                     <div className="space-y-2">
-                      {col.items.map((item) => (
-                        <div
-                          key={item.code}
-                          className="rounded-xl border border-[#E5E7EB] bg-white p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-                        >
-                          <div className="flex items-center justify-between gap-2 text-[11px] text-[#6B7280]">
-                            <span className="font-mono">{item.code}</span>
-                            <span className="font-mono font-medium text-[#111827]">
-                              {item.amount}
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-xs font-semibold text-[#111827]">
-                            {item.title}
-                          </p>
-                          <p className="mt-1 text-[11px] text-[#6B7280]">
-                            {item.guest}
-                          </p>
-                          <div className="mt-2.5 flex items-center justify-between">
-                            <span className="rounded border border-[#E5E7EB] bg-[#F9FAFB] px-2 py-0.5 text-[10px] font-medium text-[#4B5563]">
-                              {item.tag}
-                            </span>
-                          </div>
+                      {col.items.length === 0 ? (
+                        <div className="rounded-xl border border-dashed border-[#E5E7EB] bg-white/60 p-4 text-center text-[11px] text-[#6B7280]">
+                          No matching slots
                         </div>
-                      ))}
+                      ) : (
+                        col.items.map((item) => (
+                          <div
+                            key={item.code}
+                            className="rounded-xl border border-[#E5E7EB] bg-white p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                          >
+                            <div className="flex items-center justify-between gap-2 text-[11px] text-[#6B7280]">
+                              <span className="font-mono">{item.code}</span>
+                              <span className="font-mono font-medium text-[#111827]">
+                                {item.amount}
+                              </span>
+                            </div>
+                            <p className="mt-1.5 text-xs font-semibold text-[#111827]">
+                              {item.title}
+                            </p>
+                            <p className="mt-1 text-[11px] text-[#6B7280]">
+                              {item.guest}
+                            </p>
+                            <div className="mt-2.5 flex items-center justify-between">
+                              <span className="rounded border border-[#E5E7EB] bg-[#F9FAFB] px-2 py-0.5 text-[10px] font-medium text-[#4B5563]">
+                                {item.tag}
+                              </span>
+                            </div>
+                          </div>
+                        ))
+                      )}
                     </div>
                   </div>
                 ))}
@@ -310,13 +407,18 @@ export function HeroSectionTwo() {
           )}
 
           {activeTab === "ledger" && (
-            <div className="bg-[#F9FAFB] p-3.5 sm:p-5">
+            <div
+              id="preview-panel-ledger"
+              role="tabpanel"
+              aria-labelledby="preview-tab-ledger"
+              className="bg-[#F9FAFB] p-3.5 sm:p-5"
+            >
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
                 {[
                   { label: "Total collections", value: "PKR 420,000" },
                   { label: "Total expenses", value: "PKR 68,500" },
-                  { label: "Settled transfers", value: "PKR 150,000" },
-                  { label: "Net closing balance", value: "PKR 351,500" },
+                  { label: "Net balance", value: "PKR 351,500" },
+                  { label: "Transferred to owner", value: "PKR 150,000" },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -403,12 +505,17 @@ export function HeroSectionTwo() {
           )}
 
           {activeTab === "invoices" && (
-            <div className="bg-[#F9FAFB] p-3.5 sm:p-5">
+            <div
+              id="preview-panel-invoices"
+              role="tabpanel"
+              aria-labelledby="preview-tab-invoices"
+              className="bg-[#F9FAFB] p-3.5 sm:p-5"
+            >
               <div className="mx-auto max-w-2xl rounded-xl border border-[#E5E7EB] bg-white p-4 sm:p-5">
                 <div className="flex flex-col items-start justify-between gap-3 border-b border-[#E5E7EB] pb-4 sm:flex-row sm:gap-4">
                   <div>
                     <p className="text-xs font-semibold text-[#111827]">
-                      Palm Grove Farmhouse
+                      Palm Grove Gardens
                     </p>
                     <p className="mt-0.5 text-[11px] text-[#6B7280]">
                       Shareable guest invoice · Classic layout
@@ -450,4 +557,4 @@ export function HeroSectionTwo() {
   );
 }
 
-export default HeroSectionTwo;
+export default HeroSection;

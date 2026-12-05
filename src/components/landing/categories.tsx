@@ -23,7 +23,7 @@ const capabilityChips = [
   { icon: ShieldCheckIcon, label: "Roles & Permissions" },
 ];
 
-export function TeamSectionOne() {
+export function FeaturesSection() {
   const [activeCard, setActiveCard] = useState(0);
   const showcaseTabs = ["Calendar", "Cash Ledger", "Invoices"];
 
@@ -39,7 +39,7 @@ export function TeamSectionOne() {
             Built for single venues and multi-property teams.
           </p>
           <p className="mt-1 text-sm text-[#6B7280]">
-            From weekend farmhouses to banquet lawns and event halls.
+            From private retreats to banquet lawns and event halls.
           </p>
 
           <div className="mx-auto mt-7 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-4 sm:mt-8 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-5">
@@ -65,7 +65,7 @@ export function TeamSectionOne() {
               One calendar. One ledger.
             </span>
             <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-[#111827] sm:text-4xl">
-              Made for farmhouse and venue operators.
+              Made for venue and property operators.
             </h2>
           </div>
 
@@ -93,11 +93,19 @@ export function TeamSectionOne() {
         </div>
 
         {/* Mobile Segmented Switcher */}
-        <div className="mt-7 grid grid-cols-3 gap-1 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-1 text-xs md:hidden">
+        <div
+          role="tablist"
+          aria-label="Core capability previews"
+          className="mt-7 grid grid-cols-3 gap-1 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-1 text-xs md:hidden"
+        >
           {showcaseTabs.map((label, idx) => (
             <button
               key={label}
+              id={`feature-card-tab-${idx}`}
               type="button"
+              role="tab"
+              aria-selected={activeCard === idx}
+              aria-controls={`feature-card-panel-${idx}`}
               onClick={() => setActiveCard(idx)}
               className={`min-h-[38px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors ${
                 activeCard === idx
@@ -114,7 +122,8 @@ export function TeamSectionOne() {
         <div className="mt-4 grid gap-5 md:mt-10 md:grid-cols-3">
           {/* Card 01 — Teal Accent Stage */}
           <a
-            href="#workflow"
+            id="feature-card-panel-0"
+            href="#workflow-bookings"
             className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-all hover:border-[#16a394]/60 hover:shadow-md ${
               activeCard === 0 ? "flex" : "hidden md:flex"
             }`}
@@ -167,7 +176,8 @@ export function TeamSectionOne() {
 
           {/* Card 02 — Deep Pine / Charcoal Stage */}
           <a
-            href="#workflow"
+            id="feature-card-panel-1"
+            href="#workflow-ledger"
             className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-all hover:border-[#16a394]/60 hover:shadow-md ${
               activeCard === 1 ? "flex" : "hidden md:flex"
             }`}
@@ -187,11 +197,11 @@ export function TeamSectionOne() {
                 <div className="flex items-center justify-between">
                   <span className="text-white/70">Expenses</span>
                   <span className="font-mono font-semibold text-white">
-                    PKR 68,500
+                    -PKR 68,500
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-white/70">Staff settled</span>
+                  <span className="text-white/70">Transferred to owner</span>
                   <span className="font-mono font-semibold text-white">
                     PKR 150,000
                   </span>
@@ -199,7 +209,7 @@ export function TeamSectionOne() {
               </div>
 
               <div className="border-t border-white/15 pt-3">
-                <p className="text-[11px] text-white/65">Closing balance</p>
+                <p className="text-[11px] text-white/65">Net operating balance</p>
                 <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-[#5EEAD4]">
                   PKR 351,500
                 </p>
@@ -226,7 +236,8 @@ export function TeamSectionOne() {
 
           {/* Card 03 — Soft Teal Mist Stage */}
           <a
-            href="#workflow"
+            id="feature-card-panel-2"
+            href="#workflow-invoices"
             className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-all hover:border-[#16a394]/60 hover:shadow-md ${
               activeCard === 2 ? "flex" : "hidden md:flex"
             }`}
@@ -307,6 +318,7 @@ export function TeamSectionOne() {
               key={label}
               type="button"
               aria-label={`Show ${label}`}
+              aria-pressed={activeCard === idx}
               onClick={() => setActiveCard(idx)}
               className={`h-1.5 rounded-full transition-all ${
                 activeCard === idx ? "w-5 bg-[#16a394]" : "w-1.5 bg-[#D1D5DB]"
@@ -319,4 +331,4 @@ export function TeamSectionOne() {
   );
 }
 
-export default TeamSectionOne;
+export default FeaturesSection;

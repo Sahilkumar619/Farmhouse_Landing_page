@@ -1,40 +1,20 @@
-const withMT = require("@material-tailwind/react/utils/withMT");
+const defaultTheme = require("tailwindcss/defaultTheme");
 
-module.exports = withMT({
-  content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./src/pages/**/*.{astro,html,js,jsx,ts,tsx}",
+    "./src/layouts/**/*.{astro,html,js,jsx,ts,tsx}",
+    "./src/components/defaultNavbar.tsx",
+    "./src/components/landing/**/*.{astro,html,js,jsx,ts,tsx}",
+  ],
   theme: {
     extend: {
-      colors: {
-        blue: {
-          DEFAULT: "#3066FF",
-          500: "#3066FF",
-        },
-        yellow: {
-          DEFAULT: "#F19937",
-          500: "#F19937",
-        },
-        red: {
-          DEFAULT: "#EA4E3D",
-          500: "#EA4E3D",
-        },
-        green: {
-          DEFAULT: "#67C23A",
-          500: "#67C23A",
-        },
-        sky: {
-          DEFAULT: "#55A6F8",
-          500: "#55A6F8",
-        },
-        slate: {
-          DEFAULT: "#64748B",
-          500: "#64748B",
-        },
-        dark: {
-          DEFAULT: "#1E293B",
-          500: "#0F172A",
-        },
+      fontFamily: {
+        sans: ["Inter", ...defaultTheme.fontFamily.sans],
+        mono: ["JetBrains Mono", ...defaultTheme.fontFamily.mono],
       },
     },
   },
   plugins: [],
-});
+};

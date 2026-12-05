@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Bars3Icon, XMarkIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -36,6 +36,7 @@ export default function DefaultNavbar() {
   return (
     <div ref={navRef} className="fixed left-0 right-0 top-3 z-50 px-3 sm:top-4 sm:px-4">
       <nav
+        aria-label="Primary navigation"
         className={`mx-auto max-w-4xl border border-[#E5E7EB] bg-white/95 px-3 py-2 shadow-sm backdrop-blur sm:px-4 md:rounded-full ${mobileOpen ? "rounded-2xl" : "rounded-full"
           }`}
       >
@@ -45,7 +46,7 @@ export default function DefaultNavbar() {
             className="flex items-center gap-2 pl-1 text-sm font-semibold tracking-tight text-[#111827] sm:pl-2"
           >
             <img
-              src={`${import.meta.env.BASE_URL}logo-sm.png`}
+              src={`${import.meta.env.BASE_URL}logo-sm.svg`}
               alt="Venubok"
               className="h-6 w-6 rounded-md object-contain"
             />
@@ -53,14 +54,13 @@ export default function DefaultNavbar() {
           </a>
 
           <div className="hidden items-center gap-6 md:flex">
-            {navLinks.map((item, idx) => (
+            {navLinks.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 className="inline-flex items-center gap-1 text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827]"
               >
                 <span>{item.label}</span>
-                {idx === 0 && <ChevronDownIcon className="h-3 w-3 text-[#9CA3AF]" />}
               </a>
             ))}
           </div>
@@ -83,6 +83,8 @@ export default function DefaultNavbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#4B5563] hover:bg-[#F9FAFB] md:hidden"
             aria-label="Toggle navigation"
           >
@@ -95,7 +97,7 @@ export default function DefaultNavbar() {
         </div>
 
         {mobileOpen && (
-          <div className="mt-2 border-t border-[#E5E7EB] px-1 pb-2 pt-3 md:hidden">
+          <div id="mobile-nav-menu" className="mt-2 border-t border-[#E5E7EB] px-1 pb-2 pt-3 md:hidden">
             <div className="flex flex-col gap-1">
               {navLinks.map((item) => (
                 <a

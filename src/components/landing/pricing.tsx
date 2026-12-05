@@ -24,7 +24,7 @@ const PLAN_TIERS: PlanTier[] = [
   {
     type: "STARTER",
     name: "Starter",
-    subtitle: "For single farmhouse or venue owners",
+    subtitle: "For single venue or property owners",
     monthlyAmount: 2500,
     yearlyAmount: 25000,
     maxProperties: 1,
@@ -145,15 +145,22 @@ export function PricingSection() {
             Pricing
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
-            Start with a single farmhouse or event space, or run multiple venues
+            Start with a single venue or event space, or run multiple properties
             and staff teams from one workspace.
           </p>
 
           {/* Monthly / Annual Billing Toggle */}
           <div className="mt-6 flex justify-center">
-            <div className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-[#F3F4F6] p-1">
+            <div
+              role="tablist"
+              aria-label="Billing cycle"
+              className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-[#F3F4F6] p-1"
+            >
               <button
                 type="button"
+                role="tab"
+                aria-selected={!isAnnual}
+                aria-controls="pricing-plans-panel"
                 onClick={() => setBillingCycle("monthly")}
                 className={`min-h-[36px] rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                   !isAnnual
@@ -165,6 +172,9 @@ export function PricingSection() {
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={isAnnual}
+                aria-controls="pricing-plans-panel"
                 onClick={() => setBillingCycle("yearly")}
                 className={`inline-flex min-h-[36px] items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                   isAnnual
@@ -188,13 +198,22 @@ export function PricingSection() {
         </div>
 
         {/* Mobile Plan Switcher */}
-        <div className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-1 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-1 text-xs lg:hidden">
+        <div
+          role="tablist"
+          aria-label="Select pricing plan"
+          className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-1 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-1 text-xs lg:hidden"
+        >
           {PLAN_TIERS.map((tier) => {
             const active = selectedTier === tier.name;
+            const tierSlug = tier.type.toLowerCase();
             return (
               <button
                 key={tier.name}
+                id={`plan-tab-${tierSlug}`}
                 type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={`plan-panel-${tierSlug}`}
                 onClick={() => setSelectedTier(tier.name)}
                 className={`min-h-[38px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors ${
                   active
@@ -210,14 +229,21 @@ export function PricingSection() {
         </div>
 
         {/* Plan Cards */}
-        <div className="mx-auto mt-6 grid max-w-6xl items-stretch gap-5 sm:gap-6 lg:mt-12 lg:grid-cols-3">
+        <div
+          id="pricing-plans-panel"
+          className="mx-auto mt-6 grid max-w-6xl items-stretch gap-5 sm:gap-6 lg:mt-12 lg:grid-cols-3"
+        >
           {PLAN_TIERS.map((tier) => {
             const price = isAnnual ? tier.yearlyAmount : tier.monthlyAmount;
             const monthlyEquivalent = Math.round(tier.yearlyAmount / 12);
+            const tierSlug = tier.type.toLowerCase();
 
             return (
               <div
                 key={tier.name}
+                id={`plan-panel-${tierSlug}`}
+                role="tabpanel"
+                aria-labelledby={`plan-tab-${tierSlug}`}
                 className={`flex-col rounded-2xl p-6 sm:p-7 ${
                   selectedTier === tier.name ? "flex" : "hidden lg:flex"
                 } ${
@@ -267,13 +293,13 @@ export function PricingSection() {
                     <li
                       key={feat.label}
                       className={`flex items-start gap-2.5 text-xs ${
-                        feat.included ? "text-[#374151]" : "text-[#9CA3AF]"
+                        feat.included ? "text-[#374151]" : "text-[#6B7280]"
                       }`}
                     >
                       {feat.included ? (
                         <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#16a394]" />
                       ) : (
-                        <XMarkIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D1D5DB]" />
+                        <XMarkIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9CA3AF]" />
                       )}
                       <span>{feat.label}</span>
                     </li>
@@ -282,7 +308,7 @@ export function PricingSection() {
 
                 <div className="mt-auto pt-7">
                   <a
-                    href="https://app.venubok.me/auth/register"
+                    href={`https://app.venubok.me/auth/register?plan=${tier.type.toLowerCase()}&billing=${billingCycle}`}
                     className={`block w-full rounded-lg px-4 py-2.5 text-center text-xs font-medium transition-colors ${
                       tier.isHighlighted
                         ? "bg-[#16a394] text-white hover:bg-[#128579]"
