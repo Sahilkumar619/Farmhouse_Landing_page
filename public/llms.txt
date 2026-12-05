@@ -1,0 +1,32 @@
+# Venubok
+
+> Multi-venue operations platform providing a slot-based booking calendar, split-payment ledger, staff cash reconciliation, expense tracking, and branded PDF invoices for event venues, banquet halls, lawns, marquees, resorts, and private spaces.
+
+Venubok replaces scattered WhatsApp threads and paper registers with one structured workspace for single venues and multi-property teams.
+
+## Product Overview
+
+- **Slot-Based Booking Calendar**: Schedule morning, evening, and full-day bookings across month, week, and day views with built-in double-booking protection, itemized booking add-ons, and a combined multi-property calendar.
+- **Split Payments & Staff Cash Ledger**: Record advances, remaining balances, and refunds across cash, bank transfer, and online payments; track which caretaker or staff member collected funds; log property expenses; and close monthly staff-to-owner settlements with CSV/PDF exports.
+- **Branded Guest Invoices**: Generate shareable public invoice links or downloadable PDFs using four templates (Classic, Modern, Minimal, Bold) with custom layout controls, your logo, and venue terms presets.
+- **WhatsApp Guest Messaging**: Send booking updates directly via WhatsApp (`wa.me` on Starter, automated guest messages on Pro and Business).
+
+## Pages & Links
+
+- [Landing Page](https://venubok.me/): Product overview, workflow, pricing, and FAQ.
+- [Full LLM Reference](https://venubok.me/llms-full.txt): Complete feature breakdown, pricing comparison, and FAQ.
+- [Privacy Policy & Terms](https://venubok.me/legal/): Data handling practices and Terms of Service.
+- [Sign Up / Open Your Ledger](https://app.venubok.me/auth/register): Create a Venubok workspace.
+- [Log In](https://app.venubok.me/auth/login): Access an existing Venubok workspace.
+
+## Pricing Summary
+
+All annual plans include 2 months free:
+
+- **Starter** — PKR 2,500/month or PKR 25,000/year (1 property, 2 users: owner + staff)
+- **Pro (Most Popular)** — PKR 5,000/month or PKR 50,000/year (3 properties, 6 users: owner + staff)
+- **Business** — PKR 10,000/month or PKR 100,000/year (10 properties, 25 users: owner + staff)
+
+## Contact
+
+- Support Email: support@venubok.me
