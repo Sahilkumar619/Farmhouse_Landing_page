@@ -34,7 +34,7 @@ export default function DefaultNavbar() {
   }, [mobileOpen]);
 
   return (
-    <div ref={navRef} className="sticky top-3 z-50 px-3 sm:top-4 sm:px-4">
+    <div ref={navRef} className="fixed left-0 right-0 top-3 z-50 px-3 sm:top-4 sm:px-4">
       <nav
         className={`mx-auto max-w-4xl border border-[#E5E7EB] bg-white/95 px-3 py-2 shadow-sm backdrop-blur sm:px-4 md:rounded-full ${mobileOpen ? "rounded-2xl" : "rounded-full"
           }`}

@@ -10,8 +10,8 @@ const faqGroups = [
         a: "Each booking is assigned to a specific date and time slot—morning, evening, or full day—with built-in conflict checks so overlapping shifts on the same property cannot be double-booked.",
       },
       {
-        q: "Can I manage multiple farmhouses from one login?",
-        a: "Yes. You can switch between properties inside one workspace and view bookings across properties on a combined calendar.",
+        q: "Can I manage multiple farmhouses or event venues from one login?",
+        a: "Yes. Venubok supports farmhouses, lawns, banquet halls, and private venues—you can switch between properties inside one workspace and view bookings across venues on a combined calendar.",
       },
       {
         q: "Can I attach extra services like BBQ or generator backup to a booking?",

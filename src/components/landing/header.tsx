@@ -115,16 +115,17 @@ export function HeroSectionTwo() {
     <header className="bg-gradient-to-b from-[#EDF7F6] via-[#F7FCFB] to-white pt-3 pb-12 sm:pt-4 sm:pb-16">
       <Navbar />
 
-      <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-16 lg:pt-20">
+      <div className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-28 lg:pt-32">
         {/* Asymmetric Hero Split */}
         <div className="grid items-start gap-8 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h1 className="max-w-xl text-3xl font-semibold tracking-tight text-[#111827] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
-              Venubok for farmhouse operations
+              Venubok for farmhouse &amp; venue operations
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-[#4B5563] sm:mt-5 sm:text-lg">
-              Manage morning, evening, and full-day bookings, track cash or bank
-              advances, and reconcile monthly caretaker cash from one workspace.
+              Manage morning, evening, and full-day bookings across farmhouses,
+              lawns, and event venues—track cash or bank advances and close
+              monthly staff accounts in one place.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <a
@@ -424,7 +425,7 @@ export function HeroSectionTwo() {
                 </div>
                 <div className="mt-4 space-y-2 text-xs">
                   <div className="flex items-start justify-between gap-3 text-[#4B5563]">
-                    <span>Full-day farmhouse booking</span>
+                    <span>Full-day venue booking</span>
                     <span className="shrink-0 font-mono text-[#111827]">PKR 110,000</span>
                   </div>
                   <div className="flex items-start justify-between gap-3 text-[#4B5563]">

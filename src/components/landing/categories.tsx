@@ -8,7 +8,8 @@ import {
   ChartBarIcon,
   ShieldCheckIcon,
   BuildingOffice2Icon,
-  ChevronRightIcon,
+  ArrowUpRightIcon,
+  LockClosedIcon,
 } from "@heroicons/react/24/outline";
 
 const capabilityChips = [
@@ -27,15 +28,18 @@ export function TeamSectionOne() {
   const showcaseTabs = ["Calendar", "Cash Ledger", "Invoices"];
 
   return (
-    <section id="features" className="scroll-mt-24 bg-white py-12 sm:py-16 lg:py-20">
+    <section
+      id="features"
+      className="scroll-mt-24 bg-white py-12 sm:py-16 lg:py-20"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Centered Capability Strip */}
         <div className="text-center">
           <p className="text-sm font-medium text-[#111827]">
-            Built for single farmhouses and multi-property teams.
+            Built for single venues and multi-property teams.
           </p>
           <p className="mt-1 text-sm text-[#6B7280]">
-            From weekend lawn bookings to monthly caretaker reconciliation.
+            From weekend farmhouses to banquet lawns and event halls.
           </p>
 
           <div className="mx-auto mt-7 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-4 sm:mt-8 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-5">
@@ -51,178 +55,264 @@ export function TeamSectionOne() {
           </div>
         </div>
 
-        {/* Dotted Divider */}
-        <div className="relative my-12 flex items-center justify-center sm:my-16">
-          <div className="w-full border-t border-dotted border-[#D1D5DB]" />
-          <span className="absolute bg-white px-3 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-[#6B7280] sm:px-4 sm:tracking-[0.2em]">
-            One calendar. One ledger.
-          </span>
-        </div>
+        {/* Subtle Divider */}
+        <div className="my-12 border-t border-dotted border-[#D1D5DB] sm:my-16" />
 
-        {/* 2-Column Intro + 3-Card Showcase */}
-        <div className="grid items-start gap-4 sm:gap-6 lg:grid-cols-12">
+        {/* Editorial Header matching Redesigned Layout */}
+        <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
-            <h2 className="text-2xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
-              Made for farmhouse &amp; venue operators
+            <span className="inline-block rounded-full bg-[#111827] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+              One calendar. One ledger.
+            </span>
+            <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-[#111827] sm:text-4xl">
+              Made for farmhouse and venue operators.
             </h2>
           </div>
-          <div className="lg:col-span-6">
+
+          <div className="lg:col-span-6 lg:pt-1">
             <p className="text-sm leading-relaxed text-[#4B5563]">
               Venubok replaces WhatsApp threads and paper registers with
               slot-based availability, itemized booking add-ons, caretaker cash
-              tracking, and shareable guest invoices.
+              tracking, and shareable guest invoices across all your venues.
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1 text-xs text-[#6B7280]">
+                <span className="line-through">WhatsApp threads</span>
+                <span>→</span>
+                <strong className="font-semibold text-[#111827]">
+                  Bookings
+                </strong>
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1 text-xs text-[#6B7280]">
+                <span className="line-through">Paper registers</span>
+                <span>→</span>
+                <strong className="font-semibold text-[#111827]">Ledger</strong>
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5 sm:mt-10 sm:p-6">
-          {/* Mobile Segmented Switcher */}
-          <div className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-1 text-xs md:hidden">
-            {showcaseTabs.map((label, idx) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => setActiveCard(idx)}
-                className={`min-h-[36px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors ${
-                  activeCard === idx
-                    ? "bg-white text-[#111827] shadow-sm"
-                    : "text-[#6B7280]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            {/* Card 1 */}
-            <a
-              href="#workflow"
-              className={`group flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-4 transition-colors hover:border-[#16a394]/50 sm:p-5 ${
-                activeCard === 0 ? "flex" : "hidden md:flex"
+        {/* Mobile Segmented Switcher */}
+        <div className="mt-7 grid grid-cols-3 gap-1 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-1 text-xs md:hidden">
+          {showcaseTabs.map((label, idx) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => setActiveCard(idx)}
+              className={`min-h-[38px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors ${
+                activeCard === idx
+                  ? "bg-white text-[#111827] shadow-sm"
+                  : "text-[#6B7280]"
               }`}
             >
-              <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3.5">
-                <p className="text-[11px] font-semibold text-[#111827]">
-                  Slot Schedule
-                </p>
-                <div className="mt-2.5 space-y-2 text-[11px]">
-                  <div className="flex items-center justify-between rounded bg-white px-2.5 py-1.5 border border-[#E5E7EB]">
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* 3 Editorial Cards */}
+        <div className="mt-4 grid gap-5 md:mt-10 md:grid-cols-3">
+          {/* Card 01 — Teal Accent Stage */}
+          <a
+            href="#workflow"
+            className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-all hover:border-[#16a394]/60 hover:shadow-md ${
+              activeCard === 0 ? "flex" : "hidden md:flex"
+            }`}
+          >
+            <div className="flex min-h-[220px] items-center justify-center rounded-xl bg-[#16a394] p-4 sm:p-5">
+              <div className="w-full rounded-xl bg-white p-3.5 shadow-md">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-[#111827]">
+                    Slot schedule
+                  </span>
+                  <span className="text-[#6B7280]">Saturday</span>
+                </div>
+                <div className="mt-3 space-y-2 text-xs">
+                  <div className="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-3 py-2">
                     <span className="font-medium text-[#111827]">Morning</span>
-                    <span className="text-[#16a394] font-medium">Available</span>
+                    <span className="font-medium text-[#0F7A6E]">Available</span>
                   </div>
-                  <div className="flex items-center justify-between rounded bg-white px-2.5 py-1.5 border border-[#E5E7EB]">
-                    <span className="font-medium text-[#111827]">Evening</span>
-                    <span className="text-[#4B5563]">Confirmed</span>
+                  <div className="flex items-center justify-between rounded-lg bg-[#111827] px-3 py-2 text-white">
+                    <span className="font-medium">Evening</span>
+                    <span className="font-medium text-[#5EEAD4]">Confirmed</span>
                   </div>
-                  <div className="flex items-center justify-between rounded bg-white px-2.5 py-1.5 border border-[#E5E7EB]">
-                    <span className="font-medium text-[#111827]">Full Day</span>
-                    <span className="text-[#6B7280]">Protected</span>
+                  <div className="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2">
+                    <span className="font-medium text-[#111827]">Full day</span>
+                    <span className="inline-flex items-center gap-1 text-[#6B7280]">
+                      <LockClosedIcon className="h-3 w-3" />
+                      Protected
+                    </span>
                   </div>
                 </div>
               </div>
-              <div className="mt-5 flex items-center justify-between">
-                <span className="text-sm font-medium text-[#111827]">
+            </div>
+
+            <div className="flex items-end justify-between gap-3 px-2 pb-1.5 pt-4">
+              <div>
+                <span className="font-mono text-[11px] font-medium text-[#6B7280]">
+                  01
+                </span>
+                <h3 className="mt-0.5 text-base font-semibold leading-snug text-[#111827]">
                   Slot-based booking calendar
-                </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E5E7EB] text-[#4B5563] transition-colors group-hover:border-[#16a394] group-hover:bg-[#E6F6F4] group-hover:text-[#0F7A6E]">
-                  <ChevronRightIcon className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </a>
-
-            {/* Card 2 */}
-            <a
-              href="#workflow"
-              className={`group flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-4 transition-colors hover:border-[#16a394]/50 sm:p-5 ${
-                activeCard === 1 ? "flex" : "hidden md:flex"
-              }`}
-            >
-              <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3.5">
-                <p className="text-[11px] font-semibold text-[#111827]">
-                  Monthly Cashbook
+                </h3>
+                <p className="mt-1 text-xs text-[#6B7280]">
+                  Month, week, and day views with conflict checks across shifts.
                 </p>
-                <div className="mt-2.5 space-y-1.5 text-[11px]">
-                  <div className="flex justify-between text-[#4B5563]">
-                    <span>Collections</span>
-                    <span className="font-mono font-medium text-[#111827]">PKR 420,000</span>
-                  </div>
-                  <div className="flex justify-between text-[#4B5563]">
-                    <span>Expenses</span>
-                    <span className="font-mono font-medium text-[#111827]">PKR 68,500</span>
-                  </div>
-                  <div className="flex justify-between text-[#4B5563]">
-                    <span>Staff settled</span>
-                    <span className="font-mono font-medium text-[#111827]">PKR 150,000</span>
-                  </div>
-                  <div className="flex justify-between border-t border-[#E5E7EB] pt-1.5 font-semibold text-[#111827]">
-                    <span>Closing balance</span>
-                    <span className="font-mono text-[#16a394]">PKR 351,500</span>
-                  </div>
+              </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white transition-colors group-hover:bg-[#16a394]">
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </span>
+            </div>
+          </a>
+
+          {/* Card 02 — Deep Pine / Charcoal Stage */}
+          <a
+            href="#workflow"
+            className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-all hover:border-[#16a394]/60 hover:shadow-md ${
+              activeCard === 1 ? "flex" : "hidden md:flex"
+            }`}
+          >
+            <div className="flex min-h-[220px] flex-col justify-between rounded-xl bg-[#11241E] p-5 text-white">
+              <p className="text-xs font-medium text-white/80">
+                Monthly cashbook
+              </p>
+
+              <div className="space-y-2 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-white/70">Collections</span>
+                  <span className="font-mono font-semibold text-white">
+                    PKR 420,000
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-white/70">Expenses</span>
+                  <span className="font-mono font-semibold text-white">
+                    PKR 68,500
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-white/70">Staff settled</span>
+                  <span className="font-mono font-semibold text-white">
+                    PKR 150,000
+                  </span>
                 </div>
               </div>
-              <div className="mt-5 flex items-center justify-between">
-                <span className="text-sm font-medium text-[#111827]">
+
+              <div className="border-t border-white/15 pt-3">
+                <p className="text-[11px] text-white/65">Closing balance</p>
+                <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-[#5EEAD4]">
+                  PKR 351,500
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-end justify-between gap-3 px-2 pb-1.5 pt-4">
+              <div>
+                <span className="font-mono text-[11px] font-medium text-[#6B7280]">
+                  02
+                </span>
+                <h3 className="mt-0.5 text-base font-semibold leading-snug text-[#111827]">
                   Staff cash &amp; settlement ledger
-                </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E5E7EB] text-[#4B5563] transition-colors group-hover:border-[#16a394] group-hover:bg-[#E6F6F4] group-hover:text-[#0F7A6E]">
-                  <ChevronRightIcon className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </a>
-
-            {/* Card 3 */}
-            <a
-              href="#workflow"
-              className={`group flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-4 transition-colors hover:border-[#16a394]/50 sm:p-5 ${
-                activeCard === 2 ? "flex" : "hidden md:flex"
-              }`}
-            >
-              <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3.5">
-                <p className="text-[11px] font-semibold text-[#111827]">
-                  Invoice Templates
+                </h3>
+                <p className="mt-1 text-xs text-[#6B7280]">
+                  Track collections, expenses, and caretaker handoffs with CSV/PDF export.
                 </p>
-                <div className="mt-2.5 grid grid-cols-2 gap-1.5 text-[10px]">
-                  {["Classic", "Modern", "Minimal", "Bold"].map((tpl) => (
-                    <div
-                      key={tpl}
-                      className="rounded border border-[#E5E7EB] bg-white px-2.5 py-2 font-medium text-[#111827]"
-                    >
-                      {tpl}
-                    </div>
-                  ))}
+              </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white transition-colors group-hover:bg-[#16a394]">
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </span>
+            </div>
+          </a>
+
+          {/* Card 03 — Soft Teal Mist Stage */}
+          <a
+            href="#workflow"
+            className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-all hover:border-[#16a394]/60 hover:shadow-md ${
+              activeCard === 2 ? "flex" : "hidden md:flex"
+            }`}
+          >
+            <div className="flex min-h-[220px] flex-col justify-center rounded-xl bg-[#E7F3F1] p-4 sm:p-5">
+              <p className="text-xs font-semibold text-[#111827]">
+                Invoice templates
+              </p>
+
+              <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                <div className="rounded-lg border border-[#D8E7E4] bg-white p-2.5">
+                  <span className="block font-semibold text-[#111827]">
+                    Classic
+                  </span>
+                  <span className="mt-1.5 block h-1 w-10 rounded-full bg-[#E5E7EB]" />
+                  <span className="mt-1 block h-1 w-6 rounded-full bg-[#F3F4F6]" />
                 </div>
-                <p className="mt-2 text-[10px] text-[#6B7280]">
-                  Shareable link + PDF + venue terms
+                <div className="overflow-hidden rounded-lg border border-[#D8E7E4] bg-white">
+                  <div className="h-1.5 w-full bg-[#16a394]" />
+                  <div className="p-2.5 pt-2">
+                    <span className="block font-semibold text-[#111827]">
+                      Modern
+                    </span>
+                    <span className="mt-1.5 block h-1 w-10 rounded-full bg-[#E5E7EB]" />
+                  </div>
+                </div>
+                <div className="rounded-lg border border-[#D8E7E4] bg-white p-2.5">
+                  <span className="block font-medium text-[#374151]">
+                    Minimal
+                  </span>
+                  <span className="mt-1.5 block h-1 w-9 rounded-full bg-[#E5E7EB]" />
+                </div>
+                <div className="rounded-lg bg-[#111827] p-2.5 text-white">
+                  <span className="block text-[11px] font-bold tracking-wider">
+                    BOLD
+                  </span>
+                  <span className="mt-1.5 block h-1 w-10 rounded-full bg-white/25" />
+                  <span className="mt-1 block h-1 w-6 rounded-full bg-white/15" />
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-medium">
+                <span className="rounded-full bg-[#111827] px-2.5 py-0.5 text-white">
+                  Shareable link
+                </span>
+                <span className="rounded-full border border-[#D8E7E4] bg-white px-2.5 py-0.5 text-[#374151]">
+                  PDF
+                </span>
+                <span className="rounded-full border border-[#D8E7E4] bg-white px-2.5 py-0.5 text-[#374151]">
+                  Venue terms
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-end justify-between gap-3 px-2 pb-1.5 pt-4">
+              <div>
+                <span className="font-mono text-[11px] font-medium text-[#6B7280]">
+                  03
+                </span>
+                <h3 className="mt-0.5 text-base font-semibold leading-snug text-[#111827]">
+                  Branded guest invoices
+                </h3>
+                <p className="mt-1 text-xs text-[#6B7280]">
+                  Four ready-made templates, custom blocks, venue rules, and share links.
                 </p>
               </div>
-              <div className="mt-5 flex items-center justify-between">
-                <span className="text-sm font-medium text-[#111827]">
-                  Branded guest invoices
-                </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E5E7EB] text-[#4B5563] transition-colors group-hover:border-[#16a394] group-hover:bg-[#E6F6F4] group-hover:text-[#0F7A6E]">
-                  <ChevronRightIcon className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </a>
-          </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white transition-colors group-hover:bg-[#16a394]">
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </span>
+            </div>
+          </a>
+        </div>
 
-          {/* Mobile Dot Indicators */}
-          <div className="mt-3 flex items-center justify-center gap-1.5 md:hidden">
-            {showcaseTabs.map((label, idx) => (
-              <button
-                key={label}
-                type="button"
-                aria-label={`Show ${label}`}
-                onClick={() => setActiveCard(idx)}
-                className={`h-1.5 rounded-full transition-all ${
-                  activeCard === idx
-                    ? "w-5 bg-[#16a394]"
-                    : "w-1.5 bg-[#D1D5DB]"
-                }`}
-              />
-            ))}
-          </div>
+        {/* Mobile Dot Indicators */}
+        <div className="mt-3 flex items-center justify-center gap-1.5 md:hidden">
+          {showcaseTabs.map((label, idx) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={`Show ${label}`}
+              onClick={() => setActiveCard(idx)}
+              className={`h-1.5 rounded-full transition-all ${
+                activeCard === idx ? "w-5 bg-[#16a394]" : "w-1.5 bg-[#D1D5DB]"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

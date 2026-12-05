@@ -24,8 +24,8 @@ export function FooterTwo() {
             Run next weekend&apos;s bookings out of one ledger
           </h2>
           <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#4B5563] sm:text-sm">
-            Venubok keeps farmhouse slots, caretaker cash, expenses, and guest
-            invoices in one place.
+            Venubok keeps slot bookings, staff cash, expenses, and guest
+            invoices organized across farmhouses and event venues.
           </p>
 
           <div className="mt-6">

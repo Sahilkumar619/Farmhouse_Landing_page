@@ -1,51 +1,136 @@
 import React, { useState } from "react";
-import { CheckIcon } from "@heroicons/react/24/outline";
+import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
-const tiers = [
+type BillingCycle = "monthly" | "yearly";
+
+interface PlanFeature {
+  label: string;
+  included: boolean;
+}
+
+interface PlanTier {
+  type: "STARTER" | "PRO" | "BUSINESS";
+  name: string;
+  subtitle: string;
+  monthlyAmount: number;
+  yearlyAmount: number;
+  maxProperties: number;
+  maxUsers: number;
+  isHighlighted: boolean;
+  features: PlanFeature[];
+}
+
+const PLAN_TIERS: PlanTier[] = [
   {
+    type: "STARTER",
     name: "Starter",
-    price: "[ADD STARTER PRICE]",
-    subtitle: "For single farmhouse owners",
-    limits: "1 Property · 2 Users (owner + staff)",
-    highlighted: false,
+    subtitle: "For single farmhouse or venue owners",
+    monthlyAmount: 2500,
+    yearlyAmount: 25000,
+    maxProperties: 1,
+    maxUsers: 2,
+    isHighlighted: false,
     features: [
-      "Bookings, calendar views & double-booking protection",
-      "Customers, tags & stay history",
-      "Payments, expenses & standard invoice PDF",
-      "Manual WhatsApp send",
+      { label: "1 Property", included: true },
+      { label: "2 Users (owner + staff)", included: true },
+      {
+        label: "Bookings, calendar views, double-booking protection",
+        included: true,
+      },
+      { label: "Customers, tags, history", included: true },
+      { label: "Payments, expenses, dashboard", included: true },
+      { label: "Standard invoice PDF", included: true },
+      { label: "Manual WhatsApp send (wa.me)", included: true },
+      { label: "Custom invoice themes and branding", included: false },
+      {
+        label: "Staff payment ledger and monthly settlement",
+        included: false,
+      },
+      { label: "Reports and CSV export", included: false },
+      { label: "Recurring expenses and bill uploads", included: false },
+      { label: "Activity log, roles and permissions", included: false },
+      { label: "Combined calendar across properties", included: false },
+      { label: "Automated WhatsApp messages", included: false },
+      { label: "Priority support and data export", included: false },
     ],
   },
   {
+    type: "PRO",
     name: "Pro",
-    price: "[ADD PRO PRICE]",
-    subtitle: "For growing properties & teams",
-    limits: "3 Properties · 6 Users (owner + staff)",
-    highlighted: true,
+    subtitle: "For growing venues & staff teams",
+    monthlyAmount: 5000,
+    yearlyAmount: 50000,
+    maxProperties: 3,
+    maxUsers: 6,
+    isHighlighted: true,
     features: [
-      "Everything in Starter, plus:",
-      "Custom invoice themes & branding",
-      "Staff payment ledger & monthly settlement",
-      "Reports, CSV export & recurring expenses",
-      "Activity log, roles & permissions",
-      "Combined calendar & automated WhatsApp messages",
+      { label: "3 Properties", included: true },
+      { label: "6 Users (owner + staff)", included: true },
+      {
+        label: "Bookings, calendar views, double-booking protection",
+        included: true,
+      },
+      { label: "Customers, tags, history", included: true },
+      { label: "Payments, expenses, dashboard", included: true },
+      { label: "Standard invoice PDF", included: true },
+      { label: "Manual WhatsApp send (wa.me)", included: true },
+      { label: "Custom invoice themes and branding", included: true },
+      {
+        label: "Staff payment ledger and monthly settlement",
+        included: true,
+      },
+      { label: "Reports and CSV export", included: true },
+      { label: "Recurring expenses and bill uploads", included: true },
+      { label: "Activity log, roles and permissions", included: true },
+      { label: "Combined calendar across properties", included: true },
+      { label: "Automated WhatsApp messages", included: true },
+      { label: "Priority support and data export", included: false },
     ],
   },
   {
+    type: "BUSINESS",
     name: "Business",
-    price: "[ADD BUSINESS PRICE]",
-    subtitle: "For multi-property operations",
-    limits: "10 Properties · 25 Users (owner + staff)",
-    highlighted: false,
+    subtitle: "For multi-venue operations",
+    monthlyAmount: 10000,
+    yearlyAmount: 100000,
+    maxProperties: 10,
+    maxUsers: 25,
+    isHighlighted: false,
     features: [
-      "Everything in Pro, plus:",
-      "Priority support",
-      "Full data export",
+      { label: "10 Properties", included: true },
+      { label: "25 Users (owner + staff)", included: true },
+      {
+        label: "Bookings, calendar views, double-booking protection",
+        included: true,
+      },
+      { label: "Customers, tags, history", included: true },
+      { label: "Payments, expenses, dashboard", included: true },
+      { label: "Standard invoice PDF", included: true },
+      { label: "Manual WhatsApp send (wa.me)", included: true },
+      { label: "Custom invoice themes and branding", included: true },
+      {
+        label: "Staff payment ledger and monthly settlement",
+        included: true,
+      },
+      { label: "Reports and CSV export", included: true },
+      { label: "Recurring expenses and bill uploads", included: true },
+      { label: "Activity log, roles and permissions", included: true },
+      { label: "Combined calendar across properties", included: true },
+      { label: "Automated WhatsApp messages", included: true },
+      { label: "Priority support and data export", included: true },
     ],
   },
-] as const;
+];
+
+function formatPkr(amount: number): string {
+  return `PKR ${amount.toLocaleString("en-US")}`;
+}
 
 export function PricingSection() {
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
   const [selectedTier, setSelectedTier] = useState<string>("Pro");
+
+  const isAnnual = billingCycle === "yearly";
 
   return (
     <section
@@ -60,90 +145,156 @@ export function PricingSection() {
             Pricing
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
-            Start with one farmhouse or manage multiple properties, caretaker
-            settlements, and branded guest invoices from one workspace.
+            Start with a single farmhouse or event space, or run multiple venues
+            and staff teams from one workspace.
           </p>
+
+          {/* Monthly / Annual Billing Toggle */}
+          <div className="mt-6 flex justify-center">
+            <div className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-[#F3F4F6] p-1">
+              <button
+                type="button"
+                onClick={() => setBillingCycle("monthly")}
+                className={`min-h-[36px] rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  !isAnnual
+                    ? "bg-[#16a394] text-white shadow-sm"
+                    : "text-[#4B5563] hover:text-[#111827]"
+                }`}
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                onClick={() => setBillingCycle("yearly")}
+                className={`inline-flex min-h-[36px] items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  isAnnual
+                    ? "bg-[#16a394] text-white shadow-sm"
+                    : "text-[#4B5563] hover:text-[#111827]"
+                }`}
+              >
+                <span>Annual</span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                    isAnnual
+                      ? "bg-white/20 text-white"
+                      : "bg-[#E6F6F4] text-[#0F7A6E]"
+                  }`}
+                >
+                  2 months free
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Mobile Plan Switcher */}
-        <div className="mx-auto mt-7 grid max-w-md grid-cols-3 gap-1 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-1 text-xs lg:hidden">
-          {tiers.map((tier) => {
+        <div className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-1 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-1 text-xs lg:hidden">
+          {PLAN_TIERS.map((tier) => {
             const active = selectedTier === tier.name;
             return (
               <button
                 key={tier.name}
                 type="button"
                 onClick={() => setSelectedTier(tier.name)}
-                className={`min-h-[38px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors ${active
+                className={`min-h-[38px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors ${
+                  active
                     ? "bg-white text-[#111827] shadow-sm"
                     : "text-[#6B7280]"
-                  }`}
+                }`}
               >
                 {tier.name}
-                {tier.highlighted ? " ★" : ""}
+                {tier.isHighlighted ? " ★" : ""}
               </button>
             );
           })}
         </div>
 
-        <div className="mx-auto mt-6 grid max-w-5xl items-stretch gap-5 sm:gap-6 lg:mt-12 lg:grid-cols-3 lg:items-center">
-          {tiers.map((tier) => (
-            <div
-              key={tier.name}
-              className={`rounded-2xl p-6 sm:p-7 ${selectedTier === tier.name ? "block" : "hidden lg:block"
-                } ${tier.highlighted
-                  ? "border-2 border-[#16a394] bg-[#FAFDFC] py-7 shadow-[0_12px_40px_-15px_rgba(22,163,148,0.18)] lg:bg-white lg:py-10"
-                  : "border border-[#E5E7EB] bg-white"
+        {/* Plan Cards */}
+        <div className="mx-auto mt-6 grid max-w-6xl items-stretch gap-5 sm:gap-6 lg:mt-12 lg:grid-cols-3">
+          {PLAN_TIERS.map((tier) => {
+            const price = isAnnual ? tier.yearlyAmount : tier.monthlyAmount;
+            const monthlyEquivalent = Math.round(tier.yearlyAmount / 12);
+
+            return (
+              <div
+                key={tier.name}
+                className={`flex-col rounded-2xl p-6 sm:p-7 ${
+                  selectedTier === tier.name ? "flex" : "hidden lg:flex"
+                } ${
+                  tier.isHighlighted
+                    ? "border-2 border-[#16a394] bg-[#FAFDFC] py-7 shadow-[0_12px_40px_-15px_rgba(22,163,148,0.18)] lg:bg-white lg:py-8"
+                    : "border border-[#E5E7EB] bg-white"
                 }`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="text-base font-semibold text-[#111827] sm:text-sm">
-                    {tier.name}
-                  </h3>
-                  <p className="mt-1 text-xs text-[#6B7280]">{tier.subtitle}</p>
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-base font-semibold text-[#111827]">
+                      {tier.name}
+                    </h3>
+                    <p className="mt-1 text-xs text-[#6B7280]">
+                      {tier.subtitle}
+                    </p>
+                  </div>
+                  {tier.isHighlighted && (
+                    <span className="shrink-0 rounded-full bg-[#E6F6F4] px-2.5 py-0.5 text-[11px] font-semibold text-[#0F7A6E]">
+                      Most popular
+                    </span>
+                  )}
                 </div>
-                {tier.highlighted && (
-                  <span className="shrink-0 rounded-full bg-[#E6F6F4] px-2.5 py-0.5 text-[11px] font-semibold text-[#0F7A6E]">
-                    Most popular
-                  </span>
-                )}
-              </div>
 
-              <div className="mt-4 rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0">
-                <p className="font-mono text-xl font-semibold text-[#111827] sm:text-2xl lg:text-[#4B5563]">
-                  {tier.price}
+                <div className="mt-4 border-b border-[#E5E7EB] pb-4">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-mono text-2xl font-semibold tracking-tight text-[#111827] sm:text-3xl">
+                      {formatPkr(price)}
+                    </span>
+                    <span className="text-xs text-[#6B7280]">
+                      {isAnnual ? "/ year" : "/ month"}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-[#0F7A6E]">
+                    {isAnnual
+                      ? `${formatPkr(monthlyEquivalent)}/mo equivalent · 2 months free`
+                      : `Or ${formatPkr(tier.yearlyAmount)}/yr (2 months free)`}
+                  </p>
+                </div>
+
+                <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                  Plan Features
                 </p>
-                <p className="mt-1 text-xs font-medium text-[#0F7A6E]">
-                  {tier.limits}
-                </p>
-              </div>
 
-              <ul className="mt-5 space-y-3 sm:mt-6">
-                {tier.features.map((feat) => (
-                  <li
-                    key={feat}
-                    className="flex items-start gap-2.5 text-xs text-[#374151]"
-                  >
-                    <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#16a394]" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
+                <ul className="mt-3 space-y-2.5">
+                  {tier.features.map((feat) => (
+                    <li
+                      key={feat.label}
+                      className={`flex items-start gap-2.5 text-xs ${
+                        feat.included ? "text-[#374151]" : "text-[#9CA3AF]"
+                      }`}
+                    >
+                      {feat.included ? (
+                        <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#16a394]" />
+                      ) : (
+                        <XMarkIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D1D5DB]" />
+                      )}
+                      <span>{feat.label}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="mt-7 sm:mt-8">
-                <a
-                  href="https://app.venubok.me/auth/register"
-                  className={`block w-full rounded-lg px-4 py-2.5 text-center text-xs font-medium transition-colors sm:inline-block sm:w-auto sm:py-2 ${tier.highlighted
-                      ? "bg-[#16a394] text-white hover:bg-[#128579]"
-                      : "border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB]"
+                <div className="mt-auto pt-7">
+                  <a
+                    href="https://app.venubok.me/auth/register"
+                    className={`block w-full rounded-lg px-4 py-2.5 text-center text-xs font-medium transition-colors ${
+                      tier.isHighlighted
+                        ? "bg-[#16a394] text-white hover:bg-[#128579]"
+                        : "border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB]"
                     }`}
-                >
-                  Get started
-                </a>
+                  >
+                    Select {tier.name}
+                  </a>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
