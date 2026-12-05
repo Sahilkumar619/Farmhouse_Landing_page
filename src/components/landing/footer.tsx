@@ -30,7 +30,7 @@ export function FooterSection() {
           <div className="mt-6">
             <a
               href="https://app.venubok.me/auth/register"
-              className="block w-full rounded-lg bg-[#16a394] px-5 py-2.5 text-center text-xs font-medium text-white transition-colors hover:bg-[#128579] sm:inline-block sm:w-auto"
+              className="block w-full rounded-lg bg-[#0F7A6E] px-5 py-2.5 text-center text-xs font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:inline-block sm:w-auto"
             >
               Open your ledger
             </a>
@@ -41,7 +41,7 @@ export function FooterSection() {
               <a
                 key={link.label}
                 href={link.href}
-                className="py-1 transition-colors hover:text-[#16a394]"
+                className="rounded-sm py-1 transition-colors hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
               >
                 {link.label}
               </a>
@@ -53,7 +53,7 @@ export function FooterSection() {
               <a
                 key={link.label}
                 href={link.href}
-                className="py-0.5 transition-colors hover:text-[#16a394]"
+                className="rounded-sm py-0.5 transition-colors hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
               >
                 {link.label}
               </a>
@@ -61,7 +61,7 @@ export function FooterSection() {
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#6B7280]">
-            <a href={`${import.meta.env.BASE_URL}legal`} className="py-1 hover:text-[#111827]">
+            <a href={`${import.meta.env.BASE_URL}legal`} className="rounded-sm py-1 hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2">
               Privacy Policy &amp; Terms
             </a>
             <span>·</span>
@@ -69,12 +69,12 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* Large Subtle Watermark matching Mainline template */}
+        {/* Quiet flat wordmark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none mt-8 select-none overflow-hidden leading-none"
+          className="pointer-events-none mt-10 select-none overflow-hidden pb-2 leading-none"
         >
-          <p className="bg-gradient-to-b from-[#CCEBE7] to-white bg-clip-text text-[20vw] font-semibold tracking-tight text-transparent sm:text-[14rem] md:text-[17rem]">
+          <p className="text-[14vw] font-semibold tracking-tight text-[#E6F4F2] sm:text-8xl md:text-[7.5rem]">
             venubok
           </p>
         </div>

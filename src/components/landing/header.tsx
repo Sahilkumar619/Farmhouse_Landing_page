@@ -166,13 +166,13 @@ export function HeroSection() {
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="https://app.venubok.me/auth/register"
-                className="w-full rounded-lg bg-[#16a394] px-5 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-[#128579] sm:w-auto"
+                className="w-full rounded-lg bg-[#0F7A6E] px-5 py-2.5 text-center text-sm font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:w-auto"
               >
                 Open your ledger
               </a>
               <a
                 href="#workflow"
-                className="w-full rounded-lg border border-[#E5E7EB] bg-white px-5 py-2.5 text-center text-sm font-medium text-[#111827] shadow-sm transition-colors hover:bg-[#F9FAFB] sm:w-auto"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-white px-5 py-2.5 text-center text-sm font-medium text-[#111827] shadow-sm transition-colors hover:bg-[#F9FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:w-auto"
               >
                 Explore workflow
               </a>
@@ -219,7 +219,7 @@ export function HeroSection() {
                   aria-selected={activeTab === "bookings"}
                   aria-controls="preview-panel-bookings"
                   onClick={() => setActiveTab("bookings")}
-                  className={`rounded-md px-2.5 py-1 font-medium transition-colors ${activeTab === "bookings"
+                  className={`rounded-md px-2.5 py-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${activeTab === "bookings"
                       ? "bg-[#E6F6F4] text-[#0F7A6E]"
                       : "hover:text-[#111827]"
                     }`}
@@ -233,7 +233,7 @@ export function HeroSection() {
                   aria-selected={activeTab === "ledger"}
                   aria-controls="preview-panel-ledger"
                   onClick={() => setActiveTab("ledger")}
-                  className={`rounded-md px-2.5 py-1 font-medium transition-colors ${activeTab === "ledger"
+                  className={`rounded-md px-2.5 py-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${activeTab === "ledger"
                       ? "bg-[#E6F6F4] text-[#0F7A6E]"
                       : "hover:text-[#111827]"
                     }`}
@@ -247,7 +247,7 @@ export function HeroSection() {
                   aria-selected={activeTab === "invoices"}
                   aria-controls="preview-panel-invoices"
                   onClick={() => setActiveTab("invoices")}
-                  className={`rounded-md px-2.5 py-1 font-medium transition-colors ${activeTab === "invoices"
+                  className={`rounded-md px-2.5 py-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${activeTab === "invoices"
                       ? "bg-[#E6F6F4] text-[#0F7A6E]"
                       : "hover:text-[#111827]"
                     }`}
@@ -262,7 +262,7 @@ export function HeroSection() {
                   type="button"
                   onClick={cycleSlotFilter}
                   title="Filter bookings by slot"
-                  className={`hidden items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors sm:inline-flex ${
+                  className={`hidden items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:inline-flex ${
                     slotFilter === "all"
                       ? "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F9FAFB]"
                       : "border-[#16a394]/40 bg-[#E6F6F4] text-[#0F7A6E]"
@@ -274,7 +274,7 @@ export function HeroSection() {
               )}
               <a
                 href="https://app.venubok.me/auth/register"
-                className="inline-flex items-center gap-1 rounded-md bg-[#16a394] px-2.5 py-1 text-[11px] font-medium text-white transition-colors hover:bg-[#128579]"
+                className="inline-flex items-center gap-1 rounded-md bg-[#0F7A6E] px-2.5 py-1 text-[11px] font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
               >
                 <PlusIcon className="h-3 w-3" />
                 New booking
@@ -297,7 +297,7 @@ export function HeroSection() {
                 aria-selected={activeTab === tab}
                 aria-controls={`preview-panel-${tab}`}
                 onClick={() => setActiveTab(tab)}
-                className={`min-h-[38px] rounded-md px-2 py-1.5 text-center font-medium ${activeTab === tab
+                className={`min-h-[38px] rounded-md px-2 py-1.5 text-center font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${activeTab === tab
                     ? "bg-[#E6F6F4] text-[#0F7A6E]"
                     : "text-[#6B7280]"
                   }`}
@@ -319,6 +319,26 @@ export function HeroSection() {
               aria-labelledby="preview-tab-bookings"
               className="bg-[#F9FAFB] p-3.5 sm:p-5"
             >
+              {/* Mobile Slot Filter */}
+              <div className="mb-2.5 flex items-center justify-between sm:hidden">
+                <span className="text-[11px] font-medium text-[#6B7280]">
+                  Filter by slot
+                </span>
+                <button
+                  type="button"
+                  onClick={cycleSlotFilter}
+                  title="Filter bookings by slot"
+                  className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
+                    slotFilter === "all"
+                      ? "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F9FAFB]"
+                      : "border-[#16a394]/40 bg-[#E6F6F4] text-[#0F7A6E]"
+                  }`}
+                >
+                  <FunnelIcon className="h-3 w-3" />
+                  {SLOT_FILTER_LABELS[slotFilter]}
+                </button>
+              </div>
+
               {/* Mobile Status Filter Pills */}
               <div
                 role="tablist"
@@ -335,8 +355,8 @@ export function HeroSection() {
                       aria-selected={isSelected}
                       aria-controls={`status-col-${col.status.toLowerCase()}`}
                       onClick={() => setMobileStatus(col.status)}
-                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${isSelected
-                          ? "bg-[#16a394] text-white"
+                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${isSelected
+                          ? "bg-[#0F7A6E] text-white"
                           : "border border-[#E5E7EB] bg-white text-[#4B5563]"
                         }`}
                     >
@@ -345,7 +365,7 @@ export function HeroSection() {
                           }`}
                       />
                       <span>{col.status}</span>
-                      <span className={isSelected ? "text-white" : "text-[#6B7280]"}>
+                      <span className={`tabular-nums ${isSelected ? "text-white" : "text-[#6B7280]"}`}>
                         {col.count}
                       </span>
                     </button>
@@ -365,7 +385,7 @@ export function HeroSection() {
                       <div className="flex items-center gap-2 text-xs font-semibold text-[#111827]">
                         <span className={`h-2 w-2 rounded-full ${col.dot}`} />
                         <span>{col.status}</span>
-                        <span className="text-[#6B7280]">{col.count}</span>
+                        <span className="tabular-nums text-[#6B7280]">{col.count}</span>
                       </div>
                     </div>
                     <div className="space-y-2">
@@ -380,8 +400,8 @@ export function HeroSection() {
                             className="rounded-xl border border-[#E5E7EB] bg-white p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
                           >
                             <div className="flex items-center justify-between gap-2 text-[11px] text-[#6B7280]">
-                              <span className="font-mono">{item.code}</span>
-                              <span className="font-mono font-medium text-[#111827]">
+                              <span className="font-mono tabular-nums">{item.code}</span>
+                              <span className="font-mono tabular-nums font-medium text-[#111827]">
                                 {item.amount}
                               </span>
                             </div>
@@ -392,7 +412,7 @@ export function HeroSection() {
                               {item.guest}
                             </p>
                             <div className="mt-2.5 flex items-center justify-between">
-                              <span className="rounded border border-[#E5E7EB] bg-[#F9FAFB] px-2 py-0.5 text-[10px] font-medium text-[#4B5563]">
+                              <span className="rounded border border-[#E5E7EB] bg-[#F9FAFB] px-2 py-0.5 text-[11px] font-medium text-[#4B5563]">
                                 {item.tag}
                               </span>
                             </div>
@@ -425,7 +445,7 @@ export function HeroSection() {
                     className="rounded-xl border border-[#E5E7EB] bg-white p-3 sm:p-4"
                   >
                     <p className="text-[11px] text-[#6B7280]">{stat.label}</p>
-                    <p className="mt-1 font-mono text-sm font-semibold text-[#111827] sm:text-base">
+                    <p className="mt-1 font-mono tabular-nums text-sm font-semibold text-[#111827] sm:text-base">
                       {stat.value}
                     </p>
                   </div>
@@ -461,7 +481,7 @@ export function HeroSection() {
                       <p className="mt-0.5 text-[11px] text-[#6B7280]">{row.meta}</p>
                     </div>
                     <span
-                      className={`shrink-0 font-mono font-medium ${row.positive ? "text-[#16a394]" : "text-[#4B5563]"
+                      className={`shrink-0 font-mono tabular-nums font-medium ${row.positive ? "text-[#0F7A6E]" : "text-[#4B5563]"
                         }`}
                     >
                       {row.amount}
@@ -484,19 +504,19 @@ export function HeroSection() {
                       <td className="px-4 py-2.5 font-medium">Advance Payment — Morning Slot</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Caretaker</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Cash</td>
-                      <td className="px-4 py-2.5 text-right font-mono text-[#16a394]">+PKR 45,000</td>
+                      <td className="px-4 py-2.5 text-right font-mono tabular-nums text-[#0F7A6E]">+PKR 45,000</td>
                     </tr>
                     <tr>
                       <td className="px-4 py-2.5 font-medium">Balance Payment — Full-Day Stay</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Owner</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Bank transfer</td>
-                      <td className="px-4 py-2.5 text-right font-mono text-[#16a394]">+PKR 80,000</td>
+                      <td className="px-4 py-2.5 text-right font-mono tabular-nums text-[#0F7A6E]">+PKR 80,000</td>
                     </tr>
                     <tr>
                       <td className="px-4 py-2.5 font-medium">Settlement Transfer (Caretaker to Owner)</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Monthly reconciliation</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Transfer</td>
-                      <td className="px-4 py-2.5 text-right font-mono text-[#4B5563]">PKR 45,000</td>
+                      <td className="px-4 py-2.5 text-right font-mono tabular-nums text-[#4B5563]">PKR 45,000</td>
                     </tr>
                   </tbody>
                 </table>
@@ -522,10 +542,10 @@ export function HeroSection() {
                     </p>
                   </div>
                   <div className="sm:text-right">
-                    <span className="rounded-full bg-[#E6F6F4] px-2.5 py-0.5 text-[10px] font-semibold text-[#0F7A6E]">
+                    <span className="rounded-full bg-[#E6F6F4] px-2.5 py-0.5 text-[11px] font-semibold text-[#0F7A6E]">
                       Partial · Balance tracked
                     </span>
-                    <p className="mt-1 font-mono text-xs font-semibold text-[#111827]">
+                    <p className="mt-1 font-mono tabular-nums text-xs font-semibold text-[#111827]">
                       INV-2026-0148
                     </p>
                   </div>
@@ -533,19 +553,19 @@ export function HeroSection() {
                 <div className="mt-4 space-y-2 text-xs">
                   <div className="flex items-start justify-between gap-3 text-[#4B5563]">
                     <span>Full-day venue booking</span>
-                    <span className="shrink-0 font-mono text-[#111827]">PKR 110,000</span>
+                    <span className="shrink-0 font-mono tabular-nums text-[#111827]">PKR 110,000</span>
                   </div>
                   <div className="flex items-start justify-between gap-3 text-[#4B5563]">
                     <span>Add-ons (BBQ &amp; generator backup)</span>
-                    <span className="shrink-0 font-mono text-[#111827]">PKR 15,000</span>
+                    <span className="shrink-0 font-mono tabular-nums text-[#111827]">PKR 15,000</span>
                   </div>
                   <div className="flex items-start justify-between gap-3 border-t border-[#E5E7EB] pt-2 text-[#4B5563]">
                     <span>Advance paid</span>
-                    <span className="shrink-0 font-mono text-[#16a394]">-PKR 45,000</span>
+                    <span className="shrink-0 font-mono tabular-nums text-[#0F7A6E]">-PKR 45,000</span>
                   </div>
                   <div className="flex items-start justify-between gap-3 font-semibold text-[#111827]">
                     <span>Balance due at check-in</span>
-                    <span className="shrink-0 font-mono">PKR 80,000</span>
+                    <span className="shrink-0 font-mono tabular-nums">PKR 80,000</span>
                   </div>
                 </div>
               </div>

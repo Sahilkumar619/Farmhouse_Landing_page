@@ -30,16 +30,16 @@ export function FeaturesSection() {
   return (
     <section
       id="features"
-      className="scroll-mt-24 bg-white py-12 sm:py-16 lg:py-20"
+      className="scroll-mt-24 bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Centered Capability Strip */}
         <div className="text-center">
           <p className="text-sm font-medium text-[#111827]">
-            Built for single venues and multi-property teams.
+            Built for single venues and multi-property teams
           </p>
           <p className="mt-1 text-sm text-[#6B7280]">
-            From private retreats to banquet lawns and event halls.
+            From private retreats to banquet lawns and event halls
           </p>
 
           <div className="mx-auto mt-7 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-4 sm:mt-8 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-5">
@@ -56,16 +56,16 @@ export function FeaturesSection() {
         </div>
 
         {/* Subtle Divider */}
-        <div className="my-12 border-t border-dotted border-[#D1D5DB] sm:my-16" />
+        <div className="my-14 border-t border-dotted border-[#D1D5DB] sm:my-16" />
 
         {/* Editorial Header matching Redesigned Layout */}
         <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
-            <span className="inline-block rounded-full bg-[#111827] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
-              One calendar. One ledger.
+            <span className="inline-block rounded-full bg-[#111827] px-3 py-1 text-xs font-medium text-white">
+              One calendar, one ledger
             </span>
             <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-[#111827] sm:text-4xl">
-              Made for venue and property operators.
+              Made for venue and property operators
             </h2>
           </div>
 
@@ -107,7 +107,7 @@ export function FeaturesSection() {
               aria-selected={activeCard === idx}
               aria-controls={`feature-card-panel-${idx}`}
               onClick={() => setActiveCard(idx)}
-              className={`min-h-[38px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors ${
+              className={`min-h-[38px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
                 activeCard === idx
                   ? "bg-white text-[#111827] shadow-sm"
                   : "text-[#6B7280]"
@@ -124,7 +124,7 @@ export function FeaturesSection() {
           <a
             id="feature-card-panel-0"
             href="#workflow-bookings"
-            className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-all hover:border-[#16a394]/60 hover:shadow-md ${
+            className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-[border-color,box-shadow] hover:border-[#16a394]/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
               activeCard === 0 ? "flex" : "hidden md:flex"
             }`}
           >
@@ -158,7 +158,7 @@ export function FeaturesSection() {
 
             <div className="flex items-end justify-between gap-3 px-2 pb-1.5 pt-4">
               <div>
-                <span className="font-mono text-[11px] font-medium text-[#6B7280]">
+                <span className="font-mono tabular-nums text-[11px] font-medium text-[#6B7280]">
                   01
                 </span>
                 <h3 className="mt-0.5 text-base font-semibold leading-snug text-[#111827]">
@@ -168,7 +168,7 @@ export function FeaturesSection() {
                   Month, week, and day views with conflict checks across shifts.
                 </p>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white transition-colors group-hover:bg-[#16a394]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white transition-colors group-hover:bg-[#0F7A6E]">
                 <ArrowUpRightIcon className="h-4 w-4" />
               </span>
             </div>
@@ -178,7 +178,7 @@ export function FeaturesSection() {
           <a
             id="feature-card-panel-1"
             href="#workflow-ledger"
-            className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-all hover:border-[#16a394]/60 hover:shadow-md ${
+            className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-[border-color,box-shadow] hover:border-[#16a394]/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
               activeCard === 1 ? "flex" : "hidden md:flex"
             }`}
           >
@@ -190,19 +190,19 @@ export function FeaturesSection() {
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-white/70">Collections</span>
-                  <span className="font-mono font-semibold text-white">
+                  <span className="font-mono tabular-nums font-semibold text-white">
                     PKR 420,000
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-white/70">Expenses</span>
-                  <span className="font-mono font-semibold text-white">
+                  <span className="font-mono tabular-nums font-semibold text-white">
                     -PKR 68,500
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-white/70">Transferred to owner</span>
-                  <span className="font-mono font-semibold text-white">
+                  <span className="font-mono tabular-nums font-semibold text-white">
                     PKR 150,000
                   </span>
                 </div>
@@ -210,7 +210,7 @@ export function FeaturesSection() {
 
               <div className="border-t border-white/15 pt-3">
                 <p className="text-[11px] text-white/65">Net operating balance</p>
-                <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-[#5EEAD4]">
+                <p className="mt-1 font-mono tabular-nums text-2xl font-semibold tracking-tight text-[#5EEAD4]">
                   PKR 351,500
                 </p>
               </div>
@@ -218,7 +218,7 @@ export function FeaturesSection() {
 
             <div className="flex items-end justify-between gap-3 px-2 pb-1.5 pt-4">
               <div>
-                <span className="font-mono text-[11px] font-medium text-[#6B7280]">
+                <span className="font-mono tabular-nums text-[11px] font-medium text-[#6B7280]">
                   02
                 </span>
                 <h3 className="mt-0.5 text-base font-semibold leading-snug text-[#111827]">
@@ -228,7 +228,7 @@ export function FeaturesSection() {
                   Track collections, expenses, and caretaker handoffs with CSV/PDF export.
                 </p>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white transition-colors group-hover:bg-[#16a394]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white transition-colors group-hover:bg-[#0F7A6E]">
                 <ArrowUpRightIcon className="h-4 w-4" />
               </span>
             </div>
@@ -238,7 +238,7 @@ export function FeaturesSection() {
           <a
             id="feature-card-panel-2"
             href="#workflow-invoices"
-            className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-all hover:border-[#16a394]/60 hover:shadow-md ${
+            className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-[border-color,box-shadow] hover:border-[#16a394]/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
               activeCard === 2 ? "flex" : "hidden md:flex"
             }`}
           >
@@ -279,7 +279,7 @@ export function FeaturesSection() {
                 </div>
               </div>
 
-              <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-medium">
+              <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-medium">
                 <span className="rounded-full bg-[#111827] px-2.5 py-0.5 text-white">
                   Shareable link
                 </span>
@@ -294,7 +294,7 @@ export function FeaturesSection() {
 
             <div className="flex items-end justify-between gap-3 px-2 pb-1.5 pt-4">
               <div>
-                <span className="font-mono text-[11px] font-medium text-[#6B7280]">
+                <span className="font-mono tabular-nums text-[11px] font-medium text-[#6B7280]">
                   03
                 </span>
                 <h3 className="mt-0.5 text-base font-semibold leading-snug text-[#111827]">
@@ -304,7 +304,7 @@ export function FeaturesSection() {
                   Four ready-made templates, custom blocks, venue rules, and share links.
                 </p>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white transition-colors group-hover:bg-[#16a394]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white transition-colors group-hover:bg-[#0F7A6E]">
                 <ArrowUpRightIcon className="h-4 w-4" />
               </span>
             </div>
@@ -320,7 +320,7 @@ export function FeaturesSection() {
               aria-label={`Show ${label}`}
               aria-pressed={activeCard === idx}
               onClick={() => setActiveCard(idx)}
-              className={`h-1.5 rounded-full transition-all ${
+              className={`h-1.5 rounded-full transition-[width,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
                 activeCard === idx ? "w-5 bg-[#16a394]" : "w-1.5 bg-[#D1D5DB]"
               }`}
             />

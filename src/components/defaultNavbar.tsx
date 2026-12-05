@@ -43,7 +43,7 @@ export default function DefaultNavbar() {
         <div className="flex items-center justify-between gap-3 sm:gap-4">
           <a
             href={import.meta.env.BASE_URL}
-            className="flex items-center gap-2 pl-1 text-sm font-semibold tracking-tight text-[#111827] sm:pl-2"
+            className="flex items-center gap-2 rounded-md pl-1 text-sm font-semibold tracking-tight text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:pl-2"
           >
             <img
               src={`${import.meta.env.BASE_URL}logo-sm.svg`}
@@ -58,7 +58,7 @@ export default function DefaultNavbar() {
               <a
                 key={item.label}
                 href={item.href}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827]"
+                className="inline-flex items-center gap-1 rounded-md text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
               >
                 <span>{item.label}</span>
               </a>
@@ -68,13 +68,13 @@ export default function DefaultNavbar() {
           <div className="hidden items-center gap-2 md:flex">
             <a
               href="https://app.venubok.me/auth/login"
-              className="rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:bg-[#F9FAFB]"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
             >
               Log in
             </a>
             <a
               href="https://app.venubok.me/auth/register"
-              className="rounded-lg bg-[#16a394] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#128579]"
+              className="rounded-lg bg-[#0F7A6E] px-3.5 py-1.5 text-xs font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
             >
               Open your ledger
             </a>
@@ -85,7 +85,7 @@ export default function DefaultNavbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#4B5563] hover:bg-[#F9FAFB] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#4B5563] hover:bg-[#F9FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 md:hidden"
             aria-label="Toggle navigation"
           >
             {mobileOpen ? (
@@ -104,7 +104,7 @@ export default function DefaultNavbar() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827]"
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
                 >
                   {item.label}
                 </a>
@@ -112,13 +112,13 @@ export default function DefaultNavbar() {
               <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <a
                   href="https://app.venubok.me/auth/login"
-                  className="flex-1 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2.5 text-center text-xs font-medium text-[#111827]"
+                  className="flex-1 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2.5 text-center text-xs font-medium text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
                 >
                   Log in
                 </a>
                 <a
                   href="https://app.venubok.me/auth/register"
-                  className="flex-1 rounded-lg bg-[#16a394] px-3 py-2.5 text-center text-xs font-medium text-white"
+                  className="flex-1 rounded-lg bg-[#0F7A6E] px-3 py-2.5 text-center text-xs font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
                 >
                   Open your ledger
                 </a>

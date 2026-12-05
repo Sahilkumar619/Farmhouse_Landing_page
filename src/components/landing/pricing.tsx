@@ -135,10 +135,12 @@ export function PricingSection() {
   return (
     <section
       id="pricing"
-      className="scroll-mt-24 bg-white pb-16 pt-6 sm:pb-24 sm:pt-10"
+      className="scroll-mt-24 bg-white"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-10 border-t border-dotted border-[#D1D5DB] sm:mb-16" />
+        <div className="border-t border-dotted border-[#D1D5DB]" />
+      </div>
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
 
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
@@ -162,9 +164,9 @@ export function PricingSection() {
                 aria-selected={!isAnnual}
                 aria-controls="pricing-plans-panel"
                 onClick={() => setBillingCycle("monthly")}
-                className={`min-h-[36px] rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                className={`min-h-[36px] rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
                   !isAnnual
-                    ? "bg-[#16a394] text-white shadow-sm"
+                    ? "bg-[#0F7A6E] text-white shadow-sm"
                     : "text-[#4B5563] hover:text-[#111827]"
                 }`}
               >
@@ -176,15 +178,15 @@ export function PricingSection() {
                 aria-selected={isAnnual}
                 aria-controls="pricing-plans-panel"
                 onClick={() => setBillingCycle("yearly")}
-                className={`inline-flex min-h-[36px] items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[36px] items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
                   isAnnual
-                    ? "bg-[#16a394] text-white shadow-sm"
+                    ? "bg-[#0F7A6E] text-white shadow-sm"
                     : "text-[#4B5563] hover:text-[#111827]"
                 }`}
               >
                 <span>Annual</span>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                     isAnnual
                       ? "bg-white/20 text-white"
                       : "bg-[#E6F6F4] text-[#0F7A6E]"
@@ -215,7 +217,7 @@ export function PricingSection() {
                 aria-selected={active}
                 aria-controls={`plan-panel-${tierSlug}`}
                 onClick={() => setSelectedTier(tier.name)}
-                className={`min-h-[38px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors ${
+                className={`min-h-[38px] rounded-lg px-2 py-1.5 text-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
                   active
                     ? "bg-white text-[#111827] shadow-sm"
                     : "text-[#6B7280]"
@@ -248,7 +250,7 @@ export function PricingSection() {
                   selectedTier === tier.name ? "flex" : "hidden lg:flex"
                 } ${
                   tier.isHighlighted
-                    ? "border-2 border-[#16a394] bg-[#FAFDFC] py-7 shadow-[0_12px_40px_-15px_rgba(22,163,148,0.18)] lg:bg-white lg:py-8"
+                    ? "border-2 border-[#16a394] bg-[#FAFDFC] py-7 shadow-[0_12px_32px_-12px_rgba(17,24,39,0.10)] lg:bg-white lg:py-8"
                     : "border border-[#E5E7EB] bg-white"
                 }`}
               >
@@ -270,22 +272,22 @@ export function PricingSection() {
 
                 <div className="mt-4 border-b border-[#E5E7EB] pb-4">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-mono text-2xl font-semibold tracking-tight text-[#111827] sm:text-3xl">
+                    <span className="font-mono tabular-nums text-2xl font-semibold tracking-tight text-[#111827] sm:text-3xl">
                       {formatPkr(price)}
                     </span>
                     <span className="text-xs text-[#6B7280]">
                       {isAnnual ? "/ year" : "/ month"}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#0F7A6E]">
+                  <p className="mt-1 tabular-nums text-xs text-[#0F7A6E]">
                     {isAnnual
                       ? `${formatPkr(monthlyEquivalent)}/mo equivalent · 2 months free`
                       : `Or ${formatPkr(tier.yearlyAmount)}/yr (2 months free)`}
                   </p>
                 </div>
 
-                <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
-                  Plan Features
+                <p className="mt-4 text-xs font-medium text-[#6B7280]">
+                  Plan features
                 </p>
 
                 <ul className="mt-3 space-y-2.5">
@@ -309,9 +311,9 @@ export function PricingSection() {
                 <div className="mt-auto pt-7">
                   <a
                     href={`https://app.venubok.me/auth/register?plan=${tier.type.toLowerCase()}&billing=${billingCycle}`}
-                    className={`block w-full rounded-lg px-4 py-2.5 text-center text-xs font-medium transition-colors ${
+                    className={`block w-full rounded-lg px-4 py-2.5 text-center text-xs font-medium transition-[background-color,transform] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
                       tier.isHighlighted
-                        ? "bg-[#16a394] text-white hover:bg-[#128579]"
+                        ? "bg-[#0F7A6E] text-white hover:bg-[#0C645A]"
                         : "border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB]"
                     }`}
                   >

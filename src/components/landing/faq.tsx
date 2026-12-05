@@ -51,7 +51,7 @@ export function FaqSection() {
   const [openKey, setOpenKey] = useState<string | null>("Bookings & Calendar-0");
 
   return (
-    <section id="faq" className="scroll-mt-24 bg-[#F3FAF9] py-14 sm:py-20 lg:py-24">
+    <section id="faq" className="scroll-mt-24 bg-[#F3FAF9] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
@@ -62,7 +62,7 @@ export function FaqSection() {
               If you can&apos;t find what you&apos;re looking for,{" "}
               <a
                 href="mailto:support@venubok.me"
-                className="text-[#16a394] underline underline-offset-4 hover:text-[#128579]"
+                className="rounded-sm text-[#0F7A6E] underline underline-offset-4 hover:text-[#0C645A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3FAF9]"
               >
                 get in touch
               </a>
@@ -94,7 +94,7 @@ export function FaqSection() {
                           aria-expanded={isOpen}
                           aria-controls={`faq-panel-${key}`}
                           onClick={() => setOpenKey(isOpen ? null : key)}
-                          className="flex min-h-[44px] w-full items-center justify-between gap-4 py-1 text-left text-sm font-medium text-[#111827]"
+                          className="flex min-h-[44px] w-full items-center justify-between gap-4 rounded-lg py-1 text-left text-sm font-medium text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
                         >
                           <span>{item.q}</span>
                           <ChevronDownIcon
