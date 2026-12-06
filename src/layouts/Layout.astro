@@ -1,4 +1,6 @@
 ---
+import SpeedInsights from "@vercel/speed-insights/astro";
+
 export interface Props {
   title: string;
   metaDescription?: string;
@@ -70,6 +72,7 @@ const jsonLdItems = structuredData
   </head>
   <body class="overflow-x-hidden font-sans antialiased">
     <slot />
+    <SpeedInsights />
   </body>
 </html>
 <style is:global>
