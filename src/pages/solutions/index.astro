@@ -1,0 +1,141 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import DefaultNavbar from "../../components/defaultNavbar";
+import FooterSection from "../../components/landing/footer";
+import { SOLUTION_PAGES } from "../../data/solutions";
+
+const baseUrl = import.meta.env.BASE_URL;
+const siteOrigin = Astro.site ?? new URL("https://venubok.me");
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: new URL(baseUrl, siteOrigin).toString(),
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Solutions",
+      item: new URL(`${baseUrl}solutions/`, siteOrigin).toString(),
+    },
+  ],
+};
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Solutions by Venue Type — Venubok",
+  url: new URL(`${baseUrl}solutions/`, siteOrigin).toString(),
+  description:
+    "See how Venubok fits banquet halls, marquees, event lawns, gardens, and multi-venue operators with shift calendars, bayana ledgers, staff payroll, and guest invoices.",
+};
+---
+
+<Layout
+  title="Solutions by Venue Type — Venubok"
+  metaDescription="See how Venubok fits banquet halls, marquees, event lawns, gardens, and multi-venue operators with shift calendars, bayana ledgers, staff payroll, and guest invoices."
+  structuredData={[breadcrumbSchema, collectionSchema]}
+>
+  <DefaultNavbar client:load />
+
+  <main>
+    <section class="bg-gradient-to-b from-[#EDF7F6] via-[#F7FCFB] to-white pb-14 pt-28 sm:pb-20 sm:pt-36">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#6B7280]">
+          <a href={baseUrl} class="rounded-sm transition-colors hover:text-[#111827]">
+            Home
+          </a>
+          <span>/</span>
+          <span class="font-medium text-[#111827]">Solutions</span>
+        </nav>
+
+        <div class="mt-5 max-w-3xl">
+          <span class="inline-block rounded-full border border-[#CBE6E2] bg-white px-3 py-1 text-xs font-medium text-[#0F7A6E]">
+            Built for your space
+          </span>
+          <h1 class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-[#111827] sm:text-5xl">
+            Tailored for every type of event venue and property
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-[#4B5563] sm:text-lg">
+            Whether you run a single garden lawn, a busy wedding marquee, or a multi-property
+            hospitality group, Venubok adapts to your shift schedule and cash workflow.
+          </p>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="https://app.venubok.me/auth/register"
+              class="w-full rounded-lg bg-[#0F7A6E] px-5 py-2.5 text-center text-sm font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:w-auto"
+            >
+              Sign up
+            </a>
+            <a
+              href={`${baseUrl}features/`}
+              class="w-full rounded-lg border border-[#E5E7EB] bg-white px-5 py-2.5 text-center text-sm font-medium text-[#111827] shadow-sm transition-colors hover:bg-[#F9FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:w-auto"
+            >
+              Explore features
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-5 md:grid-cols-3">
+          {SOLUTION_PAGES.map((solution) => (
+            <a
+              href={`${baseUrl}solutions/${solution.slug}/`}
+              class="group flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-[0_1px_3px_rgba(17,24,39,0.04)] transition-[border-color,box-shadow] hover:border-[#16a394]/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:p-7"
+            >
+              <div>
+                <p class="text-[11px] font-semibold tracking-wide text-[#0F7A6E]">
+                  {solution.audienceTag}
+                </p>
+                <h2 class="mt-2.5 text-xl font-semibold leading-snug tracking-tight text-[#111827]">
+                  {solution.shortTitle}
+                </h2>
+                <p class="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+                  {solution.heroSubheadline}
+                </p>
+              </div>
+
+              <div class="mt-6 border-t border-[#F3F4F6] pt-4">
+                <span class="inline-block rounded-full bg-[#E6F6F4] px-2.5 py-0.5 text-[11px] font-semibold text-[#0F7A6E]">
+                  {solution.recommendedPlan}
+                </span>
+                <p class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#0F7A6E] transition-colors group-hover:text-[#0C645A]">
+                  <span>Explore solution</span>
+                  <span aria-hidden="true">→</span>
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div class="mt-14 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <h2 class="text-lg font-semibold text-[#111827] sm:text-xl">
+              Transparent plans for 1 to 10 venues
+            </h2>
+            <p class="mt-1 text-xs text-[#4B5563] sm:text-sm">
+              Start on Starter or scale across multiple staff teams on Pro and Business.
+            </p>
+          </div>
+          <a
+            href={`${baseUrl}#pricing`}
+            class="shrink-0 rounded-lg bg-[#0F7A6E] px-5 py-2.5 text-xs font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+          >
+            View pricing
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <FooterSection />
+</Layout>

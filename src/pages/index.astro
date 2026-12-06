@@ -1,33 +1,91 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HeaderPresentation from "../components/presentation/header"
-import FeaturePresentation from "../components/presentation/feature"
-import LogosPresentation from "../components/presentation/logos"
-import DevFreePresentation from "../components/presentation/developerFree"
-import PalettePresentationFree from "../components/presentation/palette"
-import CodePresentation from "../components/presentation/code"
-import FreeToProPresentation from "../components/presentation/freeToPro"
-import AstroPresentation from "../components/presentation/astro"
-import PagesFreePresentation from "../components/presentation/pagesFree"
-import GithubPresentation from "../components/presentation/github"
-import PricingPresentation from "../components/presentation/pricing"
-import FooterFreePresentation from "../components/presentation/footerFree"
+import HeroSection from "../components/landing/header"
+import FeaturesSection from "../components/landing/categories"
+import WorkflowSection from "../components/landing/content"
+import PricingSection from "../components/landing/pricing"
+import FaqSection, { faqGroups } from "../components/landing/faq"
+import FooterSection from "../components/landing/footer"
 
+const siteOrigin = Astro.site ?? new URL("https://venubok.me");
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Venubok",
+  url: siteOrigin.toString(),
+  logo: new URL("/logo-sm.png", siteOrigin).toString(),
+  email: "support@venubok.me",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "support@venubok.me",
+    },
+  ],
+};
+
+const softwareAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Venubok",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: siteOrigin.toString(),
+  description:
+    "Slot-based booking calendar, pricing and cancellation policies, split-payment staff ledger, branded guest invoices, staff payroll, property inventory, and occupancy analytics for event venues.",
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Starter (Monthly)",
+      price: "2500",
+      priceCurrency: "PKR",
+      url: "https://app.venubok.me/auth/register?plan=starter&billing=monthly",
+    },
+    {
+      "@type": "Offer",
+      name: "Pro (Monthly)",
+      price: "5000",
+      priceCurrency: "PKR",
+      url: "https://app.venubok.me/auth/register?plan=pro&billing=monthly",
+    },
+    {
+      "@type": "Offer",
+      name: "Business (Monthly)",
+      price: "10000",
+      priceCurrency: "PKR",
+      url: "https://app.venubok.me/auth/register?plan=business&billing=monthly",
+    },
+  ],
+};
+
+const faqPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqGroups.flatMap((group) =>
+    group.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    }))
+  ),
+};
 ---
 
-<Layout title="Presentation Page">
-	<main>
-    <HeaderPresentation client:only="react" />
-    <FeaturePresentation client:only="react" />
-    <LogosPresentation client:only="react" />
-    <DevFreePresentation client:only="react" />
-    <PalettePresentationFree client:only="react" />
-    <CodePresentation client:only="react" />
-    <FreeToProPresentation client:only="react" />
-    <AstroPresentation client:only="react" />
-    <PagesFreePresentation client:only="react" />
-    <PricingPresentation client:only="react" />
-    <GithubPresentation client:only="react" />
-    <FooterFreePresentation client:only="react" />
+<Layout
+  title="Venubok — Multi-Venue Booking & Operations"
+  metaDescription="Slot-based booking calendar, split-payment ledger, staff cash reconciliation, expense tracking, and branded PDF invoices for event venues, banquet halls, lawns, and private spaces."
+  structuredData={[organizationSchema, softwareAppSchema, faqPageSchema]}
+>
+  <HeroSection client:load />
+  <main>
+    <FeaturesSection client:visible />
+    <WorkflowSection />
+    <PricingSection client:visible />
+    <FaqSection client:visible />
   </main>
+  <FooterSection />
 </Layout>

@@ -1,0 +1,153 @@
+# Venubok — Full Reference
+
+> Slot-based booking calendar, split-payment ledger, staff cash reconciliation, expense tracking, and branded PDF invoices for event venues, banquet halls, lawns, marquees, resorts, and private spaces.
+
+- Website: https://venubok.me/
+- Features Overview: https://venubok.me/features/
+  - Booking Calendar & Add-ons: https://venubok.me/features/booking-calendar/
+  - Pricing Rules & Cancellation Policies: https://venubok.me/features/pricing-and-policies/
+  - Cash Ledger, Expenses & Settlements: https://venubok.me/features/cash-ledger-and-expenses/
+  - Branded Guest Invoices: https://venubok.me/features/guest-invoices/
+  - Staff Payroll & Property Inventory: https://venubok.me/features/staff-payroll-and-inventory/
+  - WhatsApp, Analytics & Daily Reminders: https://venubok.me/features/whatsapp-analytics-and-alerts/
+- Solutions Overview: https://venubok.me/solutions/
+  - Banquet Halls & Marquees: https://venubok.me/solutions/banquet-halls-and-marquees/
+  - Event Lawns & Gardens: https://venubok.me/solutions/event-lawns-and-gardens/
+  - Multi-Venue Operators: https://venubok.me/solutions/multi-venue-operators/
+- App / Sign Up: https://app.venubok.me/auth/register
+- Log In: https://app.venubok.me/auth/login
+- Legal (Privacy Policy & Terms): https://venubok.me/legal/
+- Support: support@venubok.me
+
+---
+
+## 1. Who Venubok Is Built For
+
+Venubok is built for single-venue owners and multi-property venue operators managing:
+
+- Banquet halls and marquees
+- Event lawns and gardens
+- Private retreats and resorts
+- Courtyard and multi-shift event spaces
+
+It replaces ad-hoc WhatsApp threads and paper registers with one shared calendar, payment ledger, and invoicing system.
+
+---
+
+## 2. Core Workflows & Capabilities
+
+### 01 · Slot-Based Booking Calendar
+- **Morning, evening, and full-day slots** across month, week, and day views.
+- **Automatic double-booking protection**: overlapping shifts on the same property are blocked automatically.
+- **Booking statuses**: track bookings from Pending to Confirmed and Completed with guest counts.
+- **Itemized booking add-ons**: attach extras (e.g., BBQ setup, generator backup, pool heating) with quantities and unit pricing from your property add-on catalog.
+- **Multi-property workspaces & combined calendar**: switch between properties inside one workspace and view bookings across venues together.
+- **Repeat guest profiles & tags**: keep guest booking and spend history (`VIP`, `Repeat`, `Regular`) organized across stays.
+
+### 02 · Split Payments & Staff Cash Ledger
+- **Split-payment tracking**: record advances, remaining balances, and refunds by cash, bank transfer, or online payment.
+- **Collector attribution**: every payment records which team member (owner or caretaker) collected the funds.
+- **Monthly staff reconciliation**: track staff-to-owner settlement transfers to close the month cleanly.
+- **Expense tracking**: log operational expenses with categories, bill/receipt uploads, and recurring expense schedules.
+- **Reports & exports**: profit and revenue reports with CSV and PDF ledger exports, plus multi-currency support.
+
+### 03 · Branded Guest Invoices
+- **Four templates**: Classic, Modern, Minimal, and Bold.
+- **Custom branding**: venue logo, custom layout blocks, and property/venue terms presets.
+- **Guest-friendly delivery**: download as a PDF or share via a public guest invoice link that guests can open on their phone.
+
+### 04 · WhatsApp & Team Operations
+- **WhatsApp messaging**: send messages from any booking (`wa.me` manual send on Starter; automated WhatsApp messages on Pro and Business).
+- **Team roles & permissions**: invite staff, assign them to specific properties, and configure custom workspace roles.
+- **Auditability & access**: activity log, device sessions, and installable app (PWA) support.
+
+### 05 · Venue Pricing Rules & Cancellation Policies
+- **Configurable venue pricing**: set weekend surcharge percentages, cleaning fees, security deposits, minimum booking notice hours, and auto-confirm bookings per property.
+- **Cancellation policies & refunds**: define cancellation cutoff days and refund percentages, and process full or custom partial refunds with cancel reasons recorded cleanly in your ledger.
+
+### 06 · Operational Staff Payroll & Property Inventory
+- **Operational crew roster & per-booking assignments**: manage caretakers, cooks, drivers, and cleaners with Fixed, Daily, or Per-Booking salary types, assign them to bookings with task status (`assigned`, `in_progress`, `done`) and notes, and track monthly payouts (`paid` / `pending`) in Reports.
+- **Property inventory & asset tracking**: log venue equipment and supplies with quantities, units, purchase date/cost, and item condition (`Good`, `Damaged`, `Lost`, `Under Repair`).
+
+### 07 · Analytics & Automated Reminders
+- **Deeper venue analytics**: monitor monthly occupancy rate (booked days vs. total days), revenue by time slot, revenue comparisons, expense category breakdowns, and 6-month profit trends (highlighting best and worst months).
+- **In-app notification center & daily reminders**: clickable notification bell feed paired with web push alerts and daily automated morning booking reminders.
+
+---
+
+## 3. Pricing & Plan Comparison
+
+Annual billing includes 2 months free.
+
+| Feature | Starter | Pro (Most Popular) | Business |
+| --- | --- | --- | --- |
+| Target | Single venue or property owners | Growing venues & staff teams | Multi-venue operations |
+| Monthly Price | PKR 2,500 / month | PKR 5,000 / month | PKR 10,000 / month |
+| Annual Price | PKR 25,000 / year | PKR 50,000 / year | PKR 100,000 / year |
+| Properties | 1 Property | 3 Properties | 10 Properties |
+| Users (owner + staff) | 2 Users | 6 Users | 25 Users |
+| Bookings, calendar views, double-booking protection | Included | Included | Included |
+| Customers, tags, history | Included | Included | Included |
+| Payments, expenses, dashboard | Included | Included | Included |
+| Standard invoice PDF | Included | Included | Included |
+| Manual WhatsApp send (wa.me) | Included | Included | Included |
+| Custom invoice themes and branding | — | Included | Included |
+| Staff payment ledger and monthly settlement | — | Included | Included |
+| Reports and CSV export | — | Included | Included |
+| Recurring expenses and bill uploads | — | Included | Included |
+| Activity log, roles and permissions | — | Included | Included |
+| Combined calendar across properties | — | Included | Included |
+| Automated WhatsApp messages | — | Included | Included |
+| Priority support and data export | — | — | Included |
+
+Direct plan registration links:
+- Starter (Monthly): https://app.venubok.me/auth/register?plan=starter&billing=monthly
+- Starter (Annual): https://app.venubok.me/auth/register?plan=starter&billing=yearly
+- Pro (Monthly): https://app.venubok.me/auth/register?plan=pro&billing=monthly
+- Pro (Annual): https://app.venubok.me/auth/register?plan=pro&billing=yearly
+- Business (Monthly): https://app.venubok.me/auth/register?plan=business&billing=monthly
+- Business (Annual): https://app.venubok.me/auth/register?plan=business&billing=yearly
+
+---
+
+## 4. Frequently Asked Questions
+
+### Bookings & Calendar
+
+**How do morning, evening, and full-day slots prevent double bookings?**  
+Each booking is assigned to a specific date and time slot—morning, evening, or full day—with built-in conflict checks so overlapping shifts on the same property cannot be double-booked.
+
+**Can I manage multiple properties or event venues from one login?**  
+Yes. Venubok supports lawns, banquet halls, marquees, resorts, and private venues—you can switch between properties inside one workspace and view bookings across venues on a combined calendar.
+
+**Can I attach extra services like BBQ or generator backup to a booking?**  
+Yes. Your property add-on catalog lets you add itemized extras with quantities and unit pricing directly to a booking and its invoice.
+
+**Can I set weekend surcharges, security deposits, and cancellation refund rules?**  
+Yes. Configure weekend surcharge percentages, cleaning fees, security deposits, minimum booking notice, auto-confirm, and cancellation cutoff/refund rules per venue—with full or custom partial refunds reflected directly in your ledger.
+
+### Payments & Cash Ledger
+
+**How does caretaker cash tracking and monthly settlement work?**  
+Every advance, balance, or refund records the payment mode (cash, bank transfer, or online) and which team member collected it, then tracks staff-to-owner settlement transfers to close the month.
+
+**Can we track property expenses and export monthly statements?**  
+Yes. Log operational expenses with categories, bill uploads, and recurring schedules, view slot occupancy rates, revenue by time slot, expense category breakdowns, and 6-month profit trends, and export monthly ledger statements to CSV or PDF.
+
+### Invoices, Staff & Inventory
+
+**What invoice templates and sharing options are supported?**  
+Venubok includes Classic, Modern, Minimal, and Bold templates plus custom layout controls and property terms presets. Every invoice can be downloaded as a PDF or shared via a public guest link.
+
+**Can I assign staff to bookings, track payroll, and manage property inventory?**  
+Yes. Maintain a roster of caretakers, cooks, drivers, and cleaners with fixed, daily, or per-booking pay rates, assign them to individual bookings with task notes, track monthly payouts in Reports, and monitor venue inventory quantities, purchase costs, and item conditions (Good, Damaged, Lost, Under Repair).
+
+**Can I control what staff or caretakers can view and edit?**  
+Yes. Assign staff members to specific properties and configure custom workspace roles and permissions, with actions recorded in the activity log plus an in-app notification center and daily automated morning booking reminders.
+
+---
+
+## 5. Legal & Support
+
+- Privacy Policy & Terms of Service: https://venubok.me/legal/
+- Support & data deletion requests: support@venubok.me

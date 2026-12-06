@@ -1,267 +1,341 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
-  Navbar,
-  Collapse,
-  Typography,
-  Button,
-  IconButton,
-  List,
-  ListItem,
-  Menu,
-  MenuHandler,
-  MenuList,
-  MenuItem,
-} from "@material-tailwind/react";
-import {
-  ChevronDownIcon,
-  UserCircleIcon,
-  CubeTransparentIcon,
   Bars3Icon,
+  ChevronDownIcon,
   XMarkIcon,
-  Square3Stack3DIcon,
 } from "@heroicons/react/24/outline";
+import { FEATURE_PAGES } from "../data/features";
+import { SOLUTION_PAGES } from "../data/solutions";
 
-import ThemeProvider from "./theme-provider";
+const baseUrl = import.meta.env.BASE_URL;
 
- 
-const colors = {
-  blue: "bg-blue-50 text-blue-500",
-  orange: "bg-orange-50 text-orange-500",
-  green: "bg-green-50 text-green-500",
-  "blue-gray": "bg-blue-gray-50 text-blue-gray-500",
-  purple: "bg-purple-50 text-purple-500",
-  teal: "bg-teal-50 text-teal-500",
-  cyan: "bg-cyan-50 text-cyan-500",
-  pink: "bg-pink-50 text-pink-500",
-};
- 
-// account pages menu
-const accountItems = [
-  {
-    title: "Login",
-    href: "/astro-launch-ui/login"
-  },
-  {
-    title: "Sign Up",
-    href: "/astro-launch-ui/signup"
-  }
+const navLinks = [
+  { label: "Workflow", href: `${baseUrl}#workflow` },
+  { label: "Pricing", href: `${baseUrl}#pricing` },
+  { label: "FAQ", href: `${baseUrl}#faq` },
+  { label: "Contact", href: `${baseUrl}#contact` },
 ];
 
-function AccountListMenu() {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
- 
-  const triggers = {
-    onMouseEnter: () => setIsMenuOpen(true),
-    onMouseLeave: () => setIsMenuOpen(false),
-  };
- 
-  const renderItems = accountItems.map(({ title, href }) => (
-    <a href={href} key={title}>
-      <MenuItem>
-        <Typography variant="paragraph" color="blue-gray" className="mb-1 font-normal">
-          {title}
-        </Typography>
-      </MenuItem>
-    </a>
-  ));
- 
-  return (
-    <React.Fragment>
-      <Menu open={isMenuOpen} handler={setIsMenuOpen}>
-        <MenuHandler>
-          <Typography as="a" href="#" variant="small" className="font-normal outline-none focus:outline-none">
-            <MenuItem
-              {...triggers}
-              className="hidden items-center gap-2 text-blue-gray-900 lg:flex lg:rounded-full"
-            >
-              <Square3Stack3DIcon className="h-[18px] w-[18px]" /> Account{" "}
-              <ChevronDownIcon
-                strokeWidth={2}
-                className={`h-3 w-3 transition-transform ${
-                  isMenuOpen ? "rotate-180" : ""
-                }`}
-              />
-            </MenuItem>
-          </Typography>
-        </MenuHandler>
-        <MenuList
-          {...triggers}
-          className="hidden grid-cols-7 gap-3 overflow-visible lg:grid"
-        >
-          <ul className="col-span-12 flex w-full flex-col gap-1 outline-none focus:outline-none">
-            {renderItems}
-          </ul>
-        </MenuList>
-      </Menu>
-      <MenuItem className="flex items-center gap-2 text-blue-gray-900 lg:hidden">
-        <Square3Stack3DIcon className="h-[18px] w-[18px]" /> Account{" "}
-      </MenuItem>
-      <ul className="ml-6 flex w-full flex-col gap-1 lg:hidden">
-        {renderItems}
-      </ul>
-    </React.Fragment>
-  );
-}
+export default function DefaultNavbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [featuresOpen, setFeaturesOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [mobileFeaturesOpen, setMobileFeaturesOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
 
-// nav list menu
-const navListMenuItems = [
-  {
-    title: "About Us",
-    href: "/astro-launch-ui/about"
-  },
-  {
-    title: "Landing Page",
-    href: "/astro-launch-ui/landing"
-  },
-  {
-    title: "404",
-    href: "/astro-launch-ui/404"
-  }
-];
- 
-function NavListMenu() {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
- 
-  const triggers = {
-    onMouseEnter: () => setIsMenuOpen(true),
-    onMouseLeave: () => setIsMenuOpen(false),
-  };
- 
-  const renderItems = navListMenuItems.map(({ title, href }) => (
-    <a href={href} key={title}>
-      <MenuItem>
-        <Typography variant="paragraph" color="blue-gray" className="mb-1 font-normal">
-          {title}
-        </Typography>
-      </MenuItem>
-    </a>
-  ));
- 
+  useEffect(() => {
+    if (!mobileOpen && !featuresOpen && !solutionsOpen) return;
+    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setMobileOpen(false);
+        setFeaturesOpen(false);
+        setSolutionsOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        setFeaturesOpen(false);
+        setSolutionsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("touchstart", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("touchstart", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen, featuresOpen, solutionsOpen]);
+
   return (
-    <React.Fragment>
-      <Menu open={isMenuOpen} handler={setIsMenuOpen}>
-        <MenuHandler>
-          <Typography as="a" href="#" variant="small" className="font-normal outline-none focus:outline-none">
-            <MenuItem
-              {...triggers}
-              className="hidden items-center gap-2 text-blue-gray-900 lg:flex lg:rounded-full"
-            >
-              <Square3Stack3DIcon className="h-[18px] w-[18px]" /> Pages{" "}
-              <ChevronDownIcon
-                strokeWidth={2}
-                className={`h-3 w-3 transition-transform ${
-                  isMenuOpen ? "rotate-180" : ""
-                }`}
-              />
-            </MenuItem>
-          </Typography>
-        </MenuHandler>
-        <MenuList
-          {...triggers}
-          className="hidden grid-cols-7 gap-3 overflow-visible lg:grid"
-        >
-          <ul className="col-span-12 flex w-full flex-col gap-1 outline-none focus:outline-none">
-            {renderItems}
-          </ul>
-        </MenuList>
-      </Menu>
-      <MenuItem className="flex items-center gap-2 text-blue-gray-900 lg:hidden">
-        <Square3Stack3DIcon className="h-[18px] w-[18px]" /> Pages{" "}
-      </MenuItem>
-      <ul className="ml-6 flex w-full flex-col gap-1 lg:hidden">
-        {renderItems}
-      </ul>
-    </React.Fragment>
-  );
-}
- 
-function NavList() {
-  return (
-    <List className="mt-4 mb-6 p-0 lg:mt-0 lg:mb-0 lg:flex-row lg:p-1">
-      <NavListMenu />
-      <AccountListMenu />
-      <Typography
-        as="a"
-        href="https://www.creative-tim.com/learning-lab/astro/quick-start/astro-launch-ui/"
-        variant="small"
-        color="blue-gray"
-        className="font-normal"
+    <div ref={navRef} className="fixed left-0 right-0 top-3 z-50 px-3 sm:top-4 sm:px-4">
+      <nav
+        aria-label="Primary navigation"
+        className={`mx-auto max-w-4xl border border-[#E5E7EB] bg-white/95 px-3 py-2 shadow-sm backdrop-blur sm:px-4 md:rounded-full ${
+          mobileOpen ? "rounded-2xl" : "rounded-full"
+        }`}
       >
-        <ListItem className="flex items-center gap-2 py-2 pr-4">
-          <CubeTransparentIcon className="h-[18px] w-[18px]" />
-          Docs
-        </ListItem>
-      </Typography>
-    </List>
-  );
-}
- 
-export default function Example() {
-  const [openNav, setOpenNav] = React.useState(false);
- 
-  React.useEffect(() => {
-    window.addEventListener(
-      "resize",
-      () => window.innerWidth >= 960 && setOpenNav(false)
-    );
-  }, []);
- 
-  return (
-    <ThemeProvider>
-      <Navbar className="absolute mx-auto left-0 right-0 top-3 max-w-screen-xl px-4 py-2 z-10">
-        <div className="flex items-center justify-between text-blue-gray-900">
-          <Typography
-            as="a"
-            href="/astro-launch-ui/"
-            variant="h6"
-            className="mr-4 cursor-pointer py-1.5 lg:ml-2"
+        <div className="flex items-center justify-between gap-3 sm:gap-4">
+          <a
+            href={baseUrl}
+            className="flex items-center gap-2 rounded-md pl-1 text-sm font-semibold tracking-tight text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:pl-2"
           >
-            AstroLaunch UI
-          </Typography>
-          <div className="hidden lg:block">
-            <NavList />
+            <img
+              src={`${baseUrl}logo-sm.svg`}
+              alt="Venubok"
+              className="h-6 w-6 rounded-md object-contain"
+            />
+            <span>venubok</span>
+          </a>
+
+          <div className="hidden items-center gap-5 md:flex">
+            <div className="relative">
+              <button
+                type="button"
+                aria-expanded={featuresOpen}
+                aria-haspopup="menu"
+                aria-controls="desktop-features-menu"
+                onClick={() => {
+                  setFeaturesOpen((prev) => !prev);
+                  setSolutionsOpen(false);
+                }}
+                className="inline-flex items-center gap-1 rounded-md text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                <span>Features</span>
+                <ChevronDownIcon
+                  className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                    featuresOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {featuresOpen && (
+                <div
+                  id="desktop-features-menu"
+                  role="menu"
+                  className="absolute left-0 top-full mt-3 w-[350px] rounded-2xl border border-[#E5E7EB] bg-white p-2 shadow-[0_20px_50px_-15px_rgba(17,24,39,0.14)]"
+                >
+                  <div className="space-y-0.5">
+                    {FEATURE_PAGES.map((page) => (
+                      <a
+                        key={page.slug}
+                        role="menuitem"
+                        href={`${baseUrl}features/${page.slug}/`}
+                        onClick={() => setFeaturesOpen(false)}
+                        className="block rounded-xl px-3 py-2 transition-colors hover:bg-[#F9FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+                      >
+                        <p className="text-xs font-semibold text-[#111827]">
+                          {page.shortTitle}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#6B7280]">
+                          {page.navDescription}
+                        </p>
+                      </a>
+                    ))}
+                  </div>
+                  <div className="mt-1.5 border-t border-[#F3F4F6] pt-1.5">
+                    <a
+                      role="menuitem"
+                      href={`${baseUrl}features/`}
+                      onClick={() => setFeaturesOpen(false)}
+                      className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#0F7A6E] transition-colors hover:bg-[#E6F6F4]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+                    >
+                      <span>View all features</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="relative">
+              <button
+                type="button"
+                aria-expanded={solutionsOpen}
+                aria-haspopup="menu"
+                aria-controls="desktop-solutions-menu"
+                onClick={() => {
+                  setSolutionsOpen((prev) => !prev);
+                  setFeaturesOpen(false);
+                }}
+                className="inline-flex items-center gap-1 rounded-md text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                <span>Solutions</span>
+                <ChevronDownIcon
+                  className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                    solutionsOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {solutionsOpen && (
+                <div
+                  id="desktop-solutions-menu"
+                  role="menu"
+                  className="absolute left-0 top-full mt-3 w-[330px] rounded-2xl border border-[#E5E7EB] bg-white p-2 shadow-[0_20px_50px_-15px_rgba(17,24,39,0.14)]"
+                >
+                  <div className="space-y-0.5">
+                    {SOLUTION_PAGES.map((page) => (
+                      <a
+                        key={page.slug}
+                        role="menuitem"
+                        href={`${baseUrl}solutions/${page.slug}/`}
+                        onClick={() => setSolutionsOpen(false)}
+                        className="block rounded-xl px-3 py-2 transition-colors hover:bg-[#F9FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+                      >
+                        <p className="text-xs font-semibold text-[#111827]">
+                          {page.shortTitle}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#6B7280]">
+                          {page.navDescription}
+                        </p>
+                      </a>
+                    ))}
+                  </div>
+                  <div className="mt-1.5 border-t border-[#F3F4F6] pt-1.5">
+                    <a
+                      role="menuitem"
+                      href={`${baseUrl}solutions/`}
+                      onClick={() => setSolutionsOpen(false)}
+                      className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#0F7A6E] transition-colors hover:bg-[#E6F6F4]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+                    >
+                      <span>View all solutions</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {navLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="inline-flex items-center gap-1 rounded-md text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                <span>{item.label}</span>
+              </a>
+            ))}
           </div>
-          <div className="hidden gap-2 lg:flex">
-            <a href="./login">
-              <Button variant="text" size="sm" color="blue-gray">
-                Sign In
-              </Button>
+
+          <div className="hidden items-center gap-2 md:flex">
+            <a
+              href="https://app.venubok.me/auth/login"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+            >
+              Log in
             </a>
-            <a href="/astro-launch-ui/signup">
-              <Button size="sm" color="dark">
-                Sign Up
-              </Button>
+            <a
+              href="https://app.venubok.me/auth/register"
+              className="rounded-lg bg-[#0F7A6E] px-3.5 py-1.5 text-xs font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+            >
+              Sign up
             </a>
           </div>
-          <IconButton
-            variant="text"
-            color="blue-gray"
-            className="lg:hidden"
-            onClick={() => setOpenNav(!openNav)}
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#4B5563] hover:bg-[#F9FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 md:hidden"
+            aria-label="Toggle navigation"
           >
-            {openNav ? (
-              <XMarkIcon className="h-6 w-6" strokeWidth={2} />
+            {mobileOpen ? (
+              <XMarkIcon className="h-5 w-5" />
             ) : (
-              <Bars3Icon className="h-6 w-6" strokeWidth={2} />
+              <Bars3Icon className="h-5 w-5" />
             )}
-          </IconButton>
+          </button>
         </div>
-        <Collapse open={openNav}>
-          <NavList />
-          <div className="flex w-full flex-nowrap items-center gap-2 lg:hidden">
-            <a href="/astro-launch-ui/login">
-              <Button variant="outlined" size="sm" color="dark" fullWidth>
-                Sign In
-              </Button>
-            </a>
-            <a href="/astro-launch-ui/signup">
-              <Button size="sm" fullWidth color="dark">
-                Sign Up
-              </Button>
-            </a>
+
+        {mobileOpen && (
+          <div id="mobile-nav-menu" className="mt-2 border-t border-[#E5E7EB] px-1 pb-2 pt-3 md:hidden">
+            <div className="flex flex-col gap-1">
+              <button
+                type="button"
+                aria-expanded={mobileFeaturesOpen}
+                onClick={() => setMobileFeaturesOpen((prev) => !prev)}
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                <span>Features</span>
+                <ChevronDownIcon
+                  className={`h-4 w-4 transition-transform duration-150 ${
+                    mobileFeaturesOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {mobileFeaturesOpen && (
+                <div className="ml-2 space-y-0.5 border-l border-[#E5E7EB] pl-3 pb-1.5">
+                  <a
+                    href={`${baseUrl}features/`}
+                    onClick={() => setMobileOpen(false)}
+                    className="block rounded-lg px-2.5 py-2 text-xs font-semibold text-[#0F7A6E] hover:bg-[#F9FAFB]"
+                  >
+                    All features →
+                  </a>
+                  {FEATURE_PAGES.map((page) => (
+                    <a
+                      key={page.slug}
+                      href={`${baseUrl}features/${page.slug}/`}
+                      onClick={() => setMobileOpen(false)}
+                      className="block rounded-lg px-2.5 py-2 text-xs font-medium text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827]"
+                    >
+                      {page.shortTitle}
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              <button
+                type="button"
+                aria-expanded={mobileSolutionsOpen}
+                onClick={() => setMobileSolutionsOpen((prev) => !prev)}
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                <span>Solutions</span>
+                <ChevronDownIcon
+                  className={`h-4 w-4 transition-transform duration-150 ${
+                    mobileSolutionsOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {mobileSolutionsOpen && (
+                <div className="ml-2 space-y-0.5 border-l border-[#E5E7EB] pl-3 pb-1.5">
+                  <a
+                    href={`${baseUrl}solutions/`}
+                    onClick={() => setMobileOpen(false)}
+                    className="block rounded-lg px-2.5 py-2 text-xs font-semibold text-[#0F7A6E] hover:bg-[#F9FAFB]"
+                  >
+                    All solutions →
+                  </a>
+                  {SOLUTION_PAGES.map((page) => (
+                    <a
+                      key={page.slug}
+                      href={`${baseUrl}solutions/${page.slug}/`}
+                      onClick={() => setMobileOpen(false)}
+                      className="block rounded-lg px-2.5 py-2 text-xs font-medium text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827]"
+                    >
+                      {page.shortTitle}
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              {navLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+                >
+                  {item.label}
+                </a>
+              ))}
+
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <a
+                  href="https://app.venubok.me/auth/login"
+                  className="flex-1 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2.5 text-center text-xs font-medium text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+                >
+                  Log in
+                </a>
+                <a
+                  href="https://app.venubok.me/auth/register"
+                  className="flex-1 rounded-lg bg-[#0F7A6E] px-3 py-2.5 text-center text-xs font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+                >
+                  Sign up
+                </a>
+              </div>
+            </div>
           </div>
-        </Collapse>
-      </Navbar>
-    </ThemeProvider>
+        )}
+      </nav>
+    </div>
   );
 }

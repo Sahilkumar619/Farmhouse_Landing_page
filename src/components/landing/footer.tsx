@@ -1,87 +1,120 @@
-import { Typography } from "@material-tailwind/react";
-
-const links = [
-  {
-    title: "Product",
-    items: [
-      "Overview",
-      "Features",
-      "Solutions",
-      "Tutorials",
-      "Pricing",
-      "Releases",
-    ],
-  },
-  {
-    title: "Company",
-    items: ["About us", "Careers", "Press", "News", "Media kit", "Contact"],
-  },
-  {
-    title: "Resource",
-    items: [
-      "Blog",
-      "Newsletter",
-      "Events",
-      "Help center",
-      "Tutorials",
-      "Support",
-    ],
-  },
-];
+import React from "react";
+import { FEATURE_PAGES } from "../../data/features";
+import { SOLUTION_PAGES } from "../../data/solutions";
 
 const currentYear = new Date().getFullYear();
+const baseUrl = import.meta.env.BASE_URL;
 
-export function FooterTwo() {
+const navFooterLinks = [
+  { label: "Features", href: `${baseUrl}features/` },
+  { label: "Solutions", href: `${baseUrl}solutions/` },
+  { label: "Workflow", href: `${baseUrl}#workflow` },
+  { label: "Pricing", href: `${baseUrl}#pricing` },
+  { label: "FAQ", href: `${baseUrl}#faq` },
+  { label: "Log in", href: "https://app.venubok.me/auth/login" },
+];
+
+const contactFooterLinks = [
+  { label: "support@venubok.me", href: "mailto:support@venubok.me" },
+];
+
+export function FooterSection() {
   return (
-    <footer className="mt-10 px-8 pt-20">
-      <div className="container mx-auto">
-        <div className="grid grid-cols-1 justify-between gap-4 md:grid-cols-2">
-          <Typography variant="h4" className="mb-6">
-            AstroLaunch UI
-          </Typography>
-          <div className="grid grid-cols-3 justify-between gap-4">
-            {links.map(({ title, items }) => (
-              <ul key={title}>
-                <Typography
-                  variant="small"
-                  color="blue-gray"
-                  className="mb-3 font-medium opacity-40"
-                >
-                  {title}
-                </Typography>
-                {items.map((link) => (
-                  <li key={link}>
-                    <Typography
-                      as="a"
-                      href="#"
-                      color="gray"
-                      className="py-1.5 font-normal transition-colors hover:text-blue-gray-900"
-                    >
-                      {link}
-                    </Typography>
-                  </li>
-                ))}
-              </ul>
+    <footer id="contact" className="scroll-mt-24 bg-[#F3FAF9]">
+      <div className="overflow-hidden rounded-t-3xl bg-white pt-14 text-center sm:pt-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
+            Run next weekend&apos;s bookings out of one ledger
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+            Venubok keeps slot bookings, staff cash, expenses, and guest
+            invoices organized across all your venues and properties.
+          </p>
+
+          <div className="mt-6">
+            <a
+              href="https://app.venubok.me/auth/register"
+              className="block w-full rounded-lg bg-[#0F7A6E] px-5 py-2.5 text-center text-xs font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:inline-block sm:w-auto"
+            >
+              Sign up
+            </a>
+          </div>
+
+          <nav aria-label="Footer navigation" className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#111827] sm:mt-10 sm:gap-x-6">
+            {navFooterLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="rounded-sm py-1 transition-colors hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <nav
+            aria-label="Feature pages"
+            className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#6B7280]"
+          >
+            {FEATURE_PAGES.map((feature) => (
+              <a
+                key={feature.slug}
+                href={`${baseUrl}features/${feature.slug}/`}
+                className="rounded-sm py-0.5 transition-colors hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                {feature.shortTitle}
+              </a>
+            ))}
+          </nav>
+
+          <nav
+            aria-label="Solution pages"
+            className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#6B7280]"
+          >
+            {SOLUTION_PAGES.map((solution) => (
+              <a
+                key={solution.slug}
+                href={`${baseUrl}solutions/${solution.slug}/`}
+                className="rounded-sm py-0.5 transition-colors hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                {solution.shortTitle}
+              </a>
+            ))}
+          </nav>
+
+          <div className="mt-3 flex flex-col items-center justify-center gap-1 border-t border-[#F3F4F6] pt-3 text-xs text-[#4B5563] sm:flex-row sm:gap-6">
+            {contactFooterLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="rounded-sm py-0.5 transition-colors hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                {link.label}
+              </a>
             ))}
           </div>
-        </div>
-        <div className="mt-16 flex flex-wrap items-end justify-center gap-y-4 gap-x-8 border-t border-blue-gray-50 py-6 md:justify-between">
-          <div className="text-center md:text-start">
-            <Typography variant="h4" color="blue-gray" className="mb-2">
-              Move faster with AstroLaunch UI
-            </Typography>
-            <Typography color="gray" className="font-normal">
-              Save countless hours of design and ship great looking designs
-              faster.
-            </Typography>
+
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#6B7280]">
+            <a href={`${baseUrl}legal`} className="rounded-sm py-1 hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2">
+              Privacy Policy &amp; Terms
+            </a>
+            <span>·</span>
+            <span>&copy; {currentYear} Venubok</span>
           </div>
-          <Typography color="gray" className="text-center font-normal">
-            &copy; {currentYear} Creative Tim, All rights reserved.
-          </Typography>
+        </div>
+
+        {/* Quiet flat wordmark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-10 select-none overflow-hidden pb-2 leading-none"
+        >
+          <p className="text-[14vw] font-semibold tracking-tight text-[#E6F4F2] sm:text-8xl md:text-[7.5rem]">
+            venubok
+          </p>
         </div>
       </div>
     </footer>
   );
 }
 
-export default FooterTwo;
+export default FooterSection;

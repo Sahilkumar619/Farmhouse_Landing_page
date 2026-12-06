@@ -1,0 +1,296 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import DefaultNavbar from "../../components/defaultNavbar";
+import FooterSection from "../../components/landing/footer";
+import FeatureVisualSpecimen from "../../components/features/FeatureVisualSpecimen";
+import FeatureFaq from "../../components/features/FeatureFaq";
+import { FEATURE_PAGES, FEATURE_MAP, type FeaturePageData } from "../../data/features";
+
+export function getStaticPaths() {
+  return FEATURE_PAGES.map((feature) => ({
+    params: { slug: feature.slug },
+    props: { feature },
+  }));
+}
+
+interface Props {
+  feature: FeaturePageData;
+}
+
+const { feature } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+const siteOrigin = Astro.site ?? new URL("https://venubok.me");
+const relatedFeatures = feature.relatedSlugs.map((slug) => FEATURE_MAP[slug]);
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: new URL(baseUrl, siteOrigin).toString(),
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Features",
+      item: new URL(`${baseUrl}features/`, siteOrigin).toString(),
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: feature.shortTitle,
+      item: new URL(`${baseUrl}features/${feature.slug}/`, siteOrigin).toString(),
+    },
+  ],
+};
+
+const faqPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: feature.faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<Layout
+  title={feature.metaTitle}
+  metaDescription={feature.metaDescription}
+  structuredData={[breadcrumbSchema, faqPageSchema]}
+>
+  <DefaultNavbar client:load />
+
+  <main>
+    {/* 1. Feature Hero */}
+    <section class="bg-gradient-to-b from-[#EDF7F6] via-[#F7FCFB] to-white pb-12 pt-28 sm:pb-16 sm:pt-36">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
+          <a href={baseUrl} class="rounded-sm transition-colors hover:text-[#111827]">
+            Home
+          </a>
+          <span>/</span>
+          <a href={`${baseUrl}features/`} class="rounded-sm transition-colors hover:text-[#111827]">
+            Features
+          </a>
+          <span>/</span>
+          <span class="font-medium text-[#111827]">{feature.shortTitle}</span>
+        </nav>
+
+        <div class="mt-6 grid items-end gap-6 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-8">
+            <span class="inline-block rounded-full border border-[#CBE6E2] bg-white px-3 py-1 text-xs font-medium text-[#0F7A6E]">
+              {feature.categoryTag}
+            </span>
+            <h1 class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-[#111827] sm:text-5xl">
+              {feature.heroHeadline}
+            </h1>
+            <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
+              {feature.heroSubheadline}
+            </p>
+
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href="https://app.venubok.me/auth/register"
+                class="w-full rounded-lg bg-[#0F7A6E] px-5 py-2.5 text-center text-sm font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:w-auto"
+              >
+                Sign up
+              </a>
+              <a
+                href={`${baseUrl}#pricing`}
+                class="w-full rounded-lg border border-[#E5E7EB] bg-white px-5 py-2.5 text-center text-sm font-medium text-[#111827] shadow-sm transition-colors hover:bg-[#F9FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:w-auto"
+              >
+                View pricing
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm lg:col-span-4">
+            <p class="text-[11px] font-semibold tracking-wide text-[#0F7A6E]">
+              Plan availability
+            </p>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+              {feature.availabilityLabel}
+            </p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {feature.planBadges.map((badge) => (
+                <span class="rounded-full bg-[#E6F6F4] px-2.5 py-0.5 text-[11px] font-semibold text-[#0F7A6E]">
+                  {badge}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Module Visual Specimen */}
+        <div class="mt-10 sm:mt-12">
+          <FeatureVisualSpecimen slug={feature.slug} client:load />
+        </div>
+      </div>
+    </section>
+
+    {/* 3. Deep-Dive Capabilities */}
+    <section class="bg-white py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
+            How it works inside your workspace
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#4B5563] sm:text-[15px]">
+            Built around real operational rules—no cluttered spreadsheets or workarounds.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          {feature.deepDives.map((item) => (
+            <div class="flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-[0_1px_3px_rgba(17,24,39,0.04)] sm:p-8">
+              <div>
+                <p class="text-[11px] font-semibold tracking-wide text-[#0F7A6E]">
+                  {item.eyebrow}
+                </p>
+                <h3 class="mt-2 text-lg font-semibold leading-snug tracking-tight text-[#111827] sm:text-xl">
+                  {item.heading}
+                </h3>
+                <p class="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+                  {item.body}
+                </p>
+              </div>
+
+              <ul class="mt-5 space-y-2 border-t border-[#F3F4F6] pt-4 text-xs text-[#374151]">
+                {item.bullets.map((bullet) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#16a394]" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* 4. Before vs After */}
+    <section class="bg-[#F9FAFB] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
+            <p class="text-[11px] font-semibold tracking-wide text-[#6B7280]">
+              Before Venubok
+            </p>
+            <h2 class="mt-2 text-lg font-semibold text-[#111827] sm:text-xl">
+              Paper registers &amp; scattered chat threads
+            </h2>
+            <ul class="mt-4 space-y-3 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+              {feature.beforeItems.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9CA3AF]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-[#11241E] p-6 text-white sm:p-8">
+            <p class="text-[11px] font-semibold tracking-wide text-[#5EEAD4]">
+              With Venubok
+            </p>
+            <h2 class="mt-2 text-lg font-semibold text-white sm:text-xl">
+              One shared system for owners &amp; staff
+            </h2>
+            <ul class="mt-4 space-y-3 text-xs leading-relaxed text-[#D1D5DB] sm:text-sm">
+              {feature.afterItems.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5EEAD4]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 5. Feature FAQ */}
+    <section class="bg-[#F3FAF9] py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="text-2xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
+              Common questions
+            </h2>
+            <p class="mt-3 text-sm text-[#4B5563]">
+              Have a question specific to your venue? Email{" "}
+              <a
+                href="mailto:support@venubok.me"
+                class="rounded-sm text-[#0F7A6E] underline underline-offset-4 hover:text-[#0C645A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3FAF9]"
+              >
+                support@venubok.me
+              </a>
+              .
+            </p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <FeatureFaq items={feature.faqs} client:visible />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 6. Related Features */}
+    <section class="bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight text-[#111827] sm:text-3xl">
+              Explore related modules
+            </h2>
+            <p class="mt-1.5 text-sm text-[#4B5563]">
+              Every module shares data seamlessly inside your Venubok workspace.
+            </p>
+          </div>
+          <a
+            href={`${baseUrl}features/`}
+            class="text-xs font-semibold text-[#0F7A6E] transition-colors hover:text-[#0C645A]"
+          >
+            View all features →
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          {relatedFeatures.map((related) => (
+            <a
+              href={`${baseUrl}features/${related.slug}/`}
+              class="group flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm transition-[border-color,box-shadow] hover:border-[#16a394]/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+            >
+              <div>
+                <p class="text-[11px] font-semibold tracking-wide text-[#0F7A6E]">
+                  {related.categoryTag}
+                </p>
+                <h3 class="mt-2 text-base font-semibold leading-snug text-[#111827]">
+                  {related.shortTitle}
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-[#6B7280]">
+                  {related.navDescription}
+                </p>
+              </div>
+              <p class="mt-4 text-xs font-semibold text-[#0F7A6E] transition-colors group-hover:text-[#0C645A]">
+                Explore →
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <FooterSection />
+</Layout>
