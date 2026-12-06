@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
-const faqGroups = [
+export const faqGroups = [
   {
     group: "Bookings & Calendar",
     items: [
@@ -17,6 +17,10 @@ const faqGroups = [
         q: "Can I attach extra services like BBQ or generator backup to a booking?",
         a: "Yes. Your property add-on catalog lets you add itemized extras with quantities and unit pricing directly to a booking and its invoice.",
       },
+      {
+        q: "Can I set weekend surcharges, security deposits, and cancellation refund rules?",
+        a: "Yes. Configure weekend surcharge percentages, cleaning fees, security deposits, minimum booking notice, auto-confirm, and cancellation cutoff/refund rules per venue—with full or custom partial refunds reflected directly in your ledger.",
+      },
     ],
   },
   {
@@ -28,20 +32,24 @@ const faqGroups = [
       },
       {
         q: "Can we track property expenses and export monthly statements?",
-        a: "Yes. Log operational expenses with categories, bill uploads, and recurring schedules, and export monthly ledger statements to CSV or PDF.",
+        a: "Yes. Log operational expenses with categories, bill uploads, and recurring schedules, view slot occupancy rates, revenue by time slot, expense category breakdowns, and 6-month profit trends, and export monthly ledger statements to CSV or PDF.",
       },
     ],
   },
   {
-    group: "Invoices & Team Access",
+    group: "Invoices, Staff & Inventory",
     items: [
       {
         q: "What invoice templates and sharing options are supported?",
         a: "Venubok includes Classic, Modern, Minimal, and Bold templates plus custom layout controls and property terms presets. Every invoice can be downloaded as a PDF or shared via a public guest link.",
       },
       {
+        q: "Can I assign staff to bookings, track payroll, and manage property inventory?",
+        a: "Yes. Maintain a roster of caretakers, cooks, drivers, and cleaners with fixed, daily, or per-booking pay rates, assign them to individual bookings with task notes, track monthly payouts in Reports, and monitor venue inventory quantities, purchase costs, and item conditions (Good, Damaged, Lost, Under Repair).",
+      },
+      {
         q: "Can I control what staff or caretakers can view and edit?",
-        a: "Yes. Assign staff members to specific properties and configure custom workspace roles and permissions, with actions recorded in the activity log.",
+        a: "Yes. Assign staff members to specific properties and configure custom workspace roles and permissions, with actions recorded in the activity log plus an in-app notification center and daily automated morning booking reminders.",
       },
     ],
   },

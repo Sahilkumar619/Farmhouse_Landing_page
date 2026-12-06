@@ -168,7 +168,7 @@ export function HeroSection() {
                 href="https://app.venubok.me/auth/register"
                 className="w-full rounded-lg bg-[#0F7A6E] px-5 py-2.5 text-center text-sm font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:w-auto"
               >
-                Open your ledger
+                Sign up
               </a>
               <a
                 href="#workflow"
@@ -177,6 +177,21 @@ export function HeroSection() {
                 Explore workflow
               </a>
             </div>
+            <p className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#6B7280]">
+              <span>Morning, evening &amp; full-day shifts</span>
+              <span aria-hidden="true">·</span>
+              <span>1 to 10 venues</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                Questions?{" "}
+                <a
+                  href="mailto:support@venubok.me"
+                  className="rounded-sm font-medium text-[#0F7A6E] underline underline-offset-4 hover:text-[#0C645A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+                >
+                  support@venubok.me
+                </a>
+              </span>
+            </p>
           </div>
 
           <div className="space-y-4 sm:space-y-5 lg:col-span-5">

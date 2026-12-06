@@ -1,7 +1,19 @@
 import type { APIContext } from "astro";
+import { FEATURE_PAGES } from "../data/features";
+import { SOLUTION_PAGES } from "../data/solutions";
 
 const pages = [
   { path: "/", priority: "1.0" },
+  { path: "/features/", priority: "0.9" },
+  ...FEATURE_PAGES.map((feature) => ({
+    path: `/features/${feature.slug}/`,
+    priority: "0.8",
+  })),
+  { path: "/solutions/", priority: "0.9" },
+  ...SOLUTION_PAGES.map((solution) => ({
+    path: `/solutions/${solution.slug}/`,
+    priority: "0.8",
+  })),
   { path: "/legal/", priority: "0.5" },
 ];
 

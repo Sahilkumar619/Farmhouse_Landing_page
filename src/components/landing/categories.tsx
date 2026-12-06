@@ -53,6 +53,34 @@ export function FeaturesSection() {
               </div>
             ))}
           </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span className="font-medium text-[#6B7280]">
+              Explore by venue type:
+            </span>
+            {[
+              {
+                label: "Banquet Halls & Marquees",
+                href: `${import.meta.env.BASE_URL}solutions/banquet-halls-and-marquees/`,
+              },
+              {
+                label: "Event Lawns & Gardens",
+                href: `${import.meta.env.BASE_URL}solutions/event-lawns-and-gardens/`,
+              },
+              {
+                label: "Multi-Venue Operators",
+                href: `${import.meta.env.BASE_URL}solutions/multi-venue-operators/`,
+              },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1 font-medium text-[#111827] transition-colors hover:border-[#16a394] hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Subtle Divider */}
@@ -72,8 +100,9 @@ export function FeaturesSection() {
           <div className="lg:col-span-6 lg:pt-1">
             <p className="text-sm leading-relaxed text-[#4B5563]">
               Venubok replaces WhatsApp threads and paper registers with
-              slot-based availability, itemized booking add-ons, caretaker cash
-              tracking, and shareable guest invoices across all your venues.
+              slot-based availability, pricing rules, itemized add-ons, staff
+              payroll, venue inventory, cash tracking, and shareable guest
+              invoices across all your venues.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1 text-xs text-[#6B7280]">
@@ -123,7 +152,7 @@ export function FeaturesSection() {
           {/* Card 01 — Teal Accent Stage */}
           <a
             id="feature-card-panel-0"
-            href="#workflow-bookings"
+            href={`${import.meta.env.BASE_URL}features/booking-calendar/`}
             className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-[border-color,box-shadow] hover:border-[#16a394]/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
               activeCard === 0 ? "flex" : "hidden md:flex"
             }`}
@@ -177,7 +206,7 @@ export function FeaturesSection() {
           {/* Card 02 — Deep Pine / Charcoal Stage */}
           <a
             id="feature-card-panel-1"
-            href="#workflow-ledger"
+            href={`${import.meta.env.BASE_URL}features/cash-ledger-and-expenses/`}
             className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-[border-color,box-shadow] hover:border-[#16a394]/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
               activeCard === 1 ? "flex" : "hidden md:flex"
             }`}
@@ -237,7 +266,7 @@ export function FeaturesSection() {
           {/* Card 03 — Soft Teal Mist Stage */}
           <a
             id="feature-card-panel-2"
-            href="#workflow-invoices"
+            href={`${import.meta.env.BASE_URL}features/guest-invoices/`}
             className={`group flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm transition-[border-color,box-shadow] hover:border-[#16a394]/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
               activeCard === 2 ? "flex" : "hidden md:flex"
             }`}

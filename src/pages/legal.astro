@@ -3,11 +3,32 @@ import Layout from "../layouts/Layout.astro";
 
 const currentYear = new Date().getFullYear();
 const baseUrl = import.meta.env.BASE_URL;
+const siteOrigin = Astro.site ?? new URL("https://venubok.me");
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: new URL(baseUrl, siteOrigin).toString(),
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Privacy Policy & Terms",
+      item: new URL(`${baseUrl}legal/`, siteOrigin).toString(),
+    },
+  ],
+};
 ---
 
 <Layout
   title="Privacy Policy & Terms — Venubok"
   metaDescription="Privacy Policy and Terms of Service for Venubok venue booking, ledger, and invoice operations software."
+  structuredData={breadcrumbSchema}
 >
   <div class="min-h-screen bg-gradient-to-b from-[#EDF7F6] via-[#F7FCFB] to-white text-[#111827]">
     <header class="border-b border-[#E5E7EB] bg-white/95 backdrop-blur">
@@ -35,7 +56,7 @@ const baseUrl = import.meta.env.BASE_URL;
             href="https://app.venubok.me/auth/register"
             class="rounded-lg bg-[#0F7A6E] px-3.5 py-1.5 text-xs font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99]"
           >
-            Open your ledger
+            Sign up
           </a>
         </div>
       </div>

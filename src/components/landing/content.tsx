@@ -11,25 +11,27 @@ type MarqueePill = {
 
 const ROW_ONE_PILLS: MarqueePill[] = [
   { label: "Booking add-ons", dark: true },
-  { label: "Multi-property workspaces" },
-  { label: "Profit & revenue reports" },
-  { label: "Expense tracking", dark: true },
+  { label: "Weekend surcharges & deposits" },
+  { label: "Cancellation & refund policies", dark: true },
+  { label: "Slot occupancy analytics" },
+  { label: "6-month profit trends", dark: true },
+  { label: "Expense category breakdown" },
   { label: "Bill & receipt uploads" },
-  { label: "Recurring expenses" },
-  { label: "Map pinning", dark: true },
+  { label: "Recurring expenses", dark: true },
   { label: "Combined venue calendar" },
 ];
 
 const ROW_TWO_PILLS: MarqueePill[] = [
+  { label: "Per-booking staff assignments", dark: true },
+  { label: "Fixed, daily & per-booking payroll" },
+  { label: "Property inventory & assets", dark: true },
+  { label: "In-app notification center" },
+  { label: "Daily booking reminders", dark: true },
+  { label: "Push notifications" },
   { label: "Team roles & permissions" },
-  { label: "Staff invitations" },
-  { label: "Activity log", dark: true },
-  { label: "Device sessions" },
-  { label: "Install as an app" },
-  { label: "Push notifications", dark: true },
-  { label: "Multi-currency" },
-  { label: "Customer profiles & tags", dark: true },
-  { label: "CSV & PDF exports" },
+  { label: "Activity log & device sessions", dark: true },
+  { label: "Customer profiles & tags" },
+  { label: "Multi-currency & CSV/PDF exports" },
 ];
 
 function PillGroup({
@@ -100,13 +102,14 @@ export function WorkflowSection() {
         <div className="grid gap-4 md:grid-cols-12 md:items-end md:gap-8">
           <div className="md:col-span-7">
             <h2 className="text-2xl font-semibold leading-tight tracking-tight text-[#111827] sm:text-4xl">
-              The four things that run your venue
+              Everything that runs your venue
             </h2>
           </div>
           <div className="md:col-span-5">
             <p className="text-sm leading-relaxed text-[#4B5563] sm:text-[15px]">
-              Bookings, money, invoices and guest messages, built around how
-              lawns, banquet halls, and event venues actually work.
+              Bookings, payments, invoices, guest messages, staff payroll, venue
+              inventory, and analytics—built around how lawns, banquet halls,
+              and event spaces actually work.
             </p>
           </div>
         </div>
@@ -129,6 +132,13 @@ export function WorkflowSection() {
                 Morning, evening and full-day slots in month, week or day view. A
                 taken slot is blocked automatically.
               </p>
+              <a
+                href={`${import.meta.env.BASE_URL}features/booking-calendar/`}
+                className="mt-3.5 inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-[#5EEAD4] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#11241E]"
+              >
+                <span>Learn more</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
 
             <div className="w-full shrink-0 space-y-2.5 lg:w-[270px]">
@@ -163,6 +173,13 @@ export function WorkflowSection() {
                 Advance, balance and refund by cash, bank or online, with who
                 collected it.
               </p>
+              <a
+                href={`${import.meta.env.BASE_URL}features/cash-ledger-and-expenses/`}
+                className="mt-3.5 inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F7A6E]"
+              >
+                <span>Learn more</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
 
             <div className="flex items-center justify-between rounded-xl bg-[#11241E] px-4 py-3 text-xs shadow-sm">
@@ -188,6 +205,13 @@ export function WorkflowSection() {
               <p className="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
                 Your logo and venue terms, as a PDF or a shareable link.
               </p>
+              <a
+                href={`${import.meta.env.BASE_URL}features/guest-invoices/`}
+                className="mt-3.5 inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-[#0F7A6E] transition-colors hover:text-[#0C645A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                <span>Learn more</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
 
             <div className="w-full shrink-0 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5 sm:w-[220px]">
@@ -236,6 +260,13 @@ export function WorkflowSection() {
                 Send from any booking. Automated guest messages on Pro and
                 Business.
               </p>
+              <a
+                href={`${import.meta.env.BASE_URL}features/whatsapp-analytics-and-alerts/`}
+                className="mt-3.5 inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-[#5EEAD4] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#11241E]"
+              >
+                <span>Learn more</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
 
             <div className="flex w-full shrink-0 flex-col gap-2 sm:w-[225px]">
@@ -244,6 +275,148 @@ export function WorkflowSection() {
               </div>
               <div className="self-end rounded-xl rounded-br-sm bg-[#0F7A6E] px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm">
                 Thank you!
+              </div>
+            </div>
+          </div>
+
+          {/* Card 05: Pricing & Policies */}
+          <div
+            id="workflow-policies"
+            className="scroll-mt-28 flex flex-col justify-between gap-5 rounded-2xl border border-[#E5E7EB] bg-white p-6 text-[#111827] shadow-[0_1px_3px_rgba(17,24,39,0.04)] sm:p-7 md:col-span-4"
+          >
+            <div>
+              <p className="text-[11px] font-semibold tracking-wide text-[#0F7A6E]">
+                05 · Pricing &amp; Policies
+              </p>
+              <h3 className="mt-2.5 text-lg font-semibold leading-snug tracking-tight text-[#111827] sm:text-xl">
+                Pricing rules &amp; cancellation policies
+              </h3>
+              <p className="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+                Set weekend surcharges, cleaning fees, security deposits,
+                minimum notice, and auto-confirm—with cutoff rules and full or
+                partial refunds synced to your ledger.
+              </p>
+              <a
+                href={`${import.meta.env.BASE_URL}features/pricing-and-policies/`}
+                className="mt-3.5 inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-[#0F7A6E] transition-colors hover:text-[#0C645A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                <span>Learn more</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div className="mt-1 space-y-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-[11px]">
+              <div className="flex items-center justify-between gap-2 text-[#4B5563]">
+                <span>Weekend surcharge</span>
+                <span className="font-mono tabular-nums font-semibold text-[#111827]">
+                  +15%
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 text-[#4B5563]">
+                <span>Security deposit</span>
+                <span className="font-mono tabular-nums font-semibold text-[#111827]">
+                  PKR 20,000
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 border-t border-[#E5E7EB] pt-2">
+                <span className="text-[#4B5563]">Cancellation policy</span>
+                <span className="font-medium text-[#0F7A6E]">
+                  7d cutoff · 50% refund
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 06: Crew & Inventory */}
+          <div
+            id="workflow-operations"
+            className="scroll-mt-28 flex flex-col justify-between gap-5 rounded-2xl border border-[#E5E7EB] bg-white p-6 text-[#111827] shadow-[0_1px_3px_rgba(17,24,39,0.04)] sm:p-7 md:col-span-4"
+          >
+            <div>
+              <p className="text-[11px] font-semibold tracking-wide text-[#0F7A6E]">
+                06 · Crew &amp; Inventory
+              </p>
+              <h3 className="mt-2.5 text-lg font-semibold leading-snug tracking-tight text-[#111827] sm:text-xl">
+                Staff payroll &amp; property inventory
+              </h3>
+              <p className="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+                Assign caretakers, cooks, drivers, and cleaners to bookings with
+                fixed, daily, or per-booking pay—and track venue equipment
+                quantities, costs, and condition.
+              </p>
+              <a
+                href={`${import.meta.env.BASE_URL}features/staff-payroll-and-inventory/`}
+                className="mt-3.5 inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-[#0F7A6E] transition-colors hover:text-[#0C645A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                <span>Learn more</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div className="mt-1 space-y-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-[11px]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate font-medium text-[#111827]">
+                  Bilal · Caretaker (Per booking)
+                </span>
+                <span className="shrink-0 rounded-full bg-[#E6F6F4] px-2 py-0.5 text-[11px] font-semibold text-[#0F7A6E]">
+                  Paid
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 border-t border-[#E5E7EB] pt-2">
+                <span className="truncate text-[#4B5563]">
+                  Backup generator · 2 units
+                </span>
+                <span className="shrink-0 font-semibold text-[#0F7A6E]">
+                  Good
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 07: Analytics & Alerts */}
+          <div
+            id="workflow-analytics"
+            className="scroll-mt-28 flex flex-col justify-between gap-5 rounded-2xl border border-[#E5E7EB] bg-white p-6 text-[#111827] shadow-[0_1px_3px_rgba(17,24,39,0.04)] sm:p-7 md:col-span-4"
+          >
+            <div>
+              <p className="text-[11px] font-semibold tracking-wide text-[#0F7A6E]">
+                07 · Analytics &amp; Alerts
+              </p>
+              <h3 className="mt-2.5 text-lg font-semibold leading-snug tracking-tight text-[#111827] sm:text-xl">
+                Occupancy analytics &amp; daily reminders
+              </h3>
+              <p className="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+                See slot occupancy rates, Morning vs. Evening revenue, expense
+                breakdowns, and 6-month profit trends—plus an in-app notification
+                center and daily morning reminders.
+              </p>
+              <a
+                href={`${import.meta.env.BASE_URL}features/whatsapp-analytics-and-alerts/`}
+                className="mt-3.5 inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-[#0F7A6E] transition-colors hover:text-[#0C645A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                <span>Learn more</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div className="mt-1 space-y-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-[11px]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#4B5563]">Monthly occupancy</span>
+                <span className="font-mono tabular-nums font-semibold text-[#0F7A6E]">
+                  78% · 23/30 days
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 text-[#4B5563]">
+                <span>6-month trend</span>
+                <span className="font-mono tabular-nums font-semibold text-[#111827]">
+                  Best: Oct · +24%
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 border-t border-[#E5E7EB] pt-2 text-[#4B5563]">
+                <span>Daily reminders</span>
+                <span className="font-medium text-[#111827]">
+                  8:00 AM · Bell &amp; push
+                </span>
               </div>
             </div>
           </div>

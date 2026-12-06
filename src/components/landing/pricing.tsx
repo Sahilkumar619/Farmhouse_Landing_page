@@ -324,6 +324,43 @@ export function PricingSection() {
             );
           })}
         </div>
+
+        {/* Onboarding & Support Clarity Strip */}
+        <div className="mt-10 grid gap-4 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-5 sm:p-6 md:grid-cols-3">
+          <div>
+            <p className="text-xs font-semibold text-[#111827]">
+              Fast workspace setup
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
+              Configure properties, base slot rates, add-ons, and staff roles in
+              minutes—works on desktop and installable mobile PWA.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold text-[#111827]">
+              Scale as you grow
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
+              Start with 1 venue on Starter and move up to Pro (3 venues) or
+              Business (10 venues) anytime; annual billing saves 2 months.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold text-[#111827]">
+              Direct email support
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
+              Questions about moving from paper registers or choosing a plan?{" "}
+              <a
+                href="mailto:support@venubok.me"
+                className="rounded-sm font-medium text-[#0F7A6E] underline underline-offset-4 hover:text-[#0C645A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F9FAFB]"
+              >
+                support@venubok.me
+              </a>
+              .
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

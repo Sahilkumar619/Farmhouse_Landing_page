@@ -7,16 +7,29 @@ Venubok replaces scattered WhatsApp threads and paper registers with one structu
 ## Product Overview
 
 - **Slot-Based Booking Calendar**: Schedule morning, evening, and full-day bookings across month, week, and day views with built-in double-booking protection, itemized booking add-ons, and a combined multi-property calendar.
-- **Split Payments & Staff Cash Ledger**: Record advances, remaining balances, and refunds across cash, bank transfer, and online payments; track which caretaker or staff member collected funds; log property expenses; and close monthly staff-to-owner settlements with CSV/PDF exports.
+- **Pricing Rules & Cancellation Policies**: Configure weekend surcharge percentages, cleaning fees, security deposits, minimum booking notice, auto-confirm, and cancellation cutoff/refund rules—with full or custom partial refunds reflected in your ledger.
+- **Split Payments & Staff Cash Ledger**: Record advances, remaining balances, and refunds across cash, bank transfer, and online payments; track which caretaker or staff member collected funds; log property expenses with receipts and recurring schedules; and close monthly staff-to-owner settlements with CSV/PDF exports.
+- **Staff Payroll & Property Inventory**: Manage caretakers, cooks, drivers, and cleaners with fixed, daily, or per-booking salary types; assign staff to bookings with task notes; track monthly payouts; and track venue inventory items with quantities, purchase costs, and condition statuses.
+- **Analytics, Notifications & Guest Comms**: Track slot occupancy rates, Morning vs. Evening revenue, expense category breakdowns, and 6-month profit trends; stay on top of operations with an in-app notification center, push alerts, and daily morning booking reminders; and send WhatsApp updates (`wa.me` on Starter, automated WhatsApp messages on Pro and Business).
 - **Branded Guest Invoices**: Generate shareable public invoice links or downloadable PDFs using four templates (Classic, Modern, Minimal, Bold) with custom layout controls, your logo, and venue terms presets.
-- **WhatsApp Guest Messaging**: Send booking updates directly via WhatsApp (`wa.me` on Starter, automated guest messages on Pro and Business).
 
 ## Pages & Links
 
 - [Landing Page](https://venubok.me/): Product overview, workflow, pricing, and FAQ.
+- [Features Overview](https://venubok.me/features/): Full overview of all Venubok modules.
+- [Booking Calendar & Add-ons](https://venubok.me/features/booking-calendar/): Slot calendar, double-booking prevention, add-on catalog, combined multi-property view.
+- [Pricing Rules & Cancellation Policies](https://venubok.me/features/pricing-and-policies/): Weekend surcharges, cleaning fees, security deposits, min notice, auto-confirm, cancellation refunds.
+- [Cash Ledger, Expenses & Settlements](https://venubok.me/features/cash-ledger-and-expenses/): Split payments, collector attribution, monthly caretaker settlements, recurring bills, CSV/PDF exports.
+- [Branded Guest Invoices](https://venubok.me/features/guest-invoices/): Classic, Modern, Minimal, Bold templates, venue terms, PDFs & public guest links.
+- [Staff Payroll & Property Inventory](https://venubok.me/features/staff-payroll-and-inventory/): Crew directory, per-booking assignments, Fixed/Daily/Per-booking payroll, property inventory & conditions.
+- [WhatsApp, Analytics & Daily Reminders](https://venubok.me/features/whatsapp-analytics-and-alerts/): Automated WhatsApp messages, occupancy rate, slot revenue, 6-month profit trends, in-app bell & 8:00 AM reminders.
+- [Solutions Overview](https://venubok.me/solutions/): Tailored workflows by venue type.
+- [Banquet Halls & Marquees](https://venubok.me/solutions/banquet-halls-and-marquees/): Day/evening shifts, bayana tracking, booking crew & branded invoices.
+- [Event Lawns & Gardens](https://venubok.me/solutions/event-lawns-and-gardens/): Weekend surcharges, security deposits, caretaker cash settlements & lawn gear inventory.
+- [Multi-Venue Operators](https://venubok.me/solutions/multi-venue-operators/): Combined global calendar, property-scoped permissions & portfolio profit reports.
 - [Full LLM Reference](https://venubok.me/llms-full.txt): Complete feature breakdown, pricing comparison, and FAQ.
 - [Privacy Policy & Terms](https://venubok.me/legal/): Data handling practices and Terms of Service.
-- [Sign Up / Open Your Ledger](https://app.venubok.me/auth/register): Create a Venubok workspace.
+- [Sign Up](https://app.venubok.me/auth/register): Create a Venubok workspace.
 - [Log In](https://app.venubok.me/auth/login): Access an existing Venubok workspace.
 
 ## Pricing Summary

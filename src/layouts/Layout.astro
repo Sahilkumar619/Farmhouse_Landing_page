@@ -3,13 +3,19 @@ export interface Props {
   title: string;
   metaDescription?: string;
   noindex?: boolean;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, metaDescription, noindex = false } = Astro.props;
+const { title, metaDescription, noindex = false, structuredData } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
 const siteOrigin = Astro.site ?? new URL("https://venubok.me");
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
 const ogImageURL = new URL(`${baseUrl}og-image.png`, siteOrigin);
+const jsonLdItems = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
 ---
 
 <!DOCTYPE html>
@@ -58,6 +64,9 @@ const ogImageURL = new URL(`${baseUrl}og-image.png`, siteOrigin);
     <meta name="twitter:title" content={title} />
     {metaDescription && <meta name="twitter:description" content={metaDescription} />}
     <meta name="twitter:image" content={ogImageURL.toString()} />
+    {jsonLdItems.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body class="overflow-x-hidden font-sans antialiased">
     <slot />

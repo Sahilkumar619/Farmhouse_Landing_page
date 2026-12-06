@@ -1,12 +1,16 @@
 import React from "react";
+import { FEATURE_PAGES } from "../../data/features";
+import { SOLUTION_PAGES } from "../../data/solutions";
 
 const currentYear = new Date().getFullYear();
+const baseUrl = import.meta.env.BASE_URL;
 
 const navFooterLinks = [
-  { label: "Features", href: "#features" },
-  { label: "Workflow", href: "#workflow" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Features", href: `${baseUrl}features/` },
+  { label: "Solutions", href: `${baseUrl}solutions/` },
+  { label: "Workflow", href: `${baseUrl}#workflow` },
+  { label: "Pricing", href: `${baseUrl}#pricing` },
+  { label: "FAQ", href: `${baseUrl}#faq` },
   { label: "Log in", href: "https://app.venubok.me/auth/login" },
 ];
 
@@ -32,7 +36,7 @@ export function FooterSection() {
               href="https://app.venubok.me/auth/register"
               className="block w-full rounded-lg bg-[#0F7A6E] px-5 py-2.5 text-center text-xs font-medium text-white transition-[background-color,transform] hover:bg-[#0C645A] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 sm:inline-block sm:w-auto"
             >
-              Open your ledger
+              Sign up
             </a>
           </div>
 
@@ -44,6 +48,36 @@ export function FooterSection() {
                 className="rounded-sm py-1 transition-colors hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
               >
                 {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <nav
+            aria-label="Feature pages"
+            className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#6B7280]"
+          >
+            {FEATURE_PAGES.map((feature) => (
+              <a
+                key={feature.slug}
+                href={`${baseUrl}features/${feature.slug}/`}
+                className="rounded-sm py-0.5 transition-colors hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                {feature.shortTitle}
+              </a>
+            ))}
+          </nav>
+
+          <nav
+            aria-label="Solution pages"
+            className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#6B7280]"
+          >
+            {SOLUTION_PAGES.map((solution) => (
+              <a
+                key={solution.slug}
+                href={`${baseUrl}solutions/${solution.slug}/`}
+                className="rounded-sm py-0.5 transition-colors hover:text-[#0F7A6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+              >
+                {solution.shortTitle}
               </a>
             ))}
           </nav>
@@ -61,7 +95,7 @@ export function FooterSection() {
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#6B7280]">
-            <a href={`${import.meta.env.BASE_URL}legal`} className="rounded-sm py-1 hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2">
+            <a href={`${baseUrl}legal`} className="rounded-sm py-1 hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2">
               Privacy Policy &amp; Terms
             </a>
             <span>·</span>
