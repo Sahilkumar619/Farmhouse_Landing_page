@@ -7,11 +7,11 @@ export const faqGroups = [
     items: [
       {
         q: "How do morning, evening, and full-day slots prevent double bookings?",
-        a: "Each booking is assigned to a specific date and time slot—morning, evening, or full day—with built-in conflict checks so overlapping shifts on the same property cannot be double-booked.",
+        a: "Each booking is assigned to a specific date and time slot (morning, evening, or full day) with built-in conflict checks so overlapping shifts on the same property cannot be double-booked.",
       },
       {
         q: "Can I manage multiple properties or event venues from one login?",
-        a: "Yes. Venubok supports lawns, banquet halls, marquees, resorts, and private venues—you can switch between properties inside one workspace and view bookings across venues on a combined calendar.",
+        a: "Yes. Venubok supports lawns, banquet halls, marquees, resorts, and private venues. You can switch between properties inside one workspace and view bookings across venues on a combined calendar.",
       },
       {
         q: "Can I attach extra services like BBQ or generator backup to a booking?",
@@ -19,7 +19,7 @@ export const faqGroups = [
       },
       {
         q: "Can I set weekend surcharges, security deposits, and cancellation refund rules?",
-        a: "Yes. Configure weekend surcharge percentages, cleaning fees, security deposits, minimum booking notice, auto-confirm, and cancellation cutoff/refund rules per venue—with full or custom partial refunds reflected directly in your ledger.",
+        a: "Yes. Configure weekend surcharge percentages, cleaning fees, security deposits, minimum booking notice, auto-confirm, and cancellation cutoff/refund rules per venue, with full or custom partial refunds reflected directly in your ledger.",
       },
     ],
   },
@@ -55,8 +55,16 @@ export const faqGroups = [
   },
 ];
 
+function toFaqSlug(group: string, idx: number): string {
+  const slug = group
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return `${slug}-${idx}`;
+}
+
 export function FaqSection() {
-  const [openKey, setOpenKey] = useState<string | null>("Bookings & Calendar-0");
+  const [openKey, setOpenKey] = useState<string | null>("bookings-calendar-0");
 
   return (
     <section id="faq" className="scroll-mt-24 bg-[#F3FAF9] py-16 sm:py-20 lg:py-24">
@@ -86,7 +94,7 @@ export function FaqSection() {
                 </h3>
                 <div className="space-y-1 border-t border-[#DCECE9] pt-1">
                   {section.items.map((item, idx) => {
-                    const key = `${section.group}-${idx}`;
+                    const key = toFaqSlug(section.group, idx);
                     const isOpen = openKey === key;
                     return (
                       <div

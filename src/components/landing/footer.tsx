@@ -108,9 +108,24 @@ export function FooterSection() {
           aria-hidden="true"
           className="pointer-events-none mt-10 select-none overflow-hidden pb-2 leading-none"
         >
-          <p className="text-[14vw] font-semibold tracking-tight text-[#E6F4F2] sm:text-8xl md:text-[7.5rem]">
-            venubok
-          </p>
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 800 130"
+            className="mx-auto block h-auto w-full max-w-[640px] fill-[#E6F4F2]"
+          >
+            <text
+              x="50%"
+              y="105"
+              textAnchor="middle"
+              fontFamily="Inter, system-ui, sans-serif"
+              fontWeight="600"
+              fontSize="128"
+              letterSpacing="-3"
+            >
+              venubok
+            </text>
+          </svg>
         </div>
       </div>
     </footer>

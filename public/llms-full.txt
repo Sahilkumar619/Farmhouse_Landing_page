@@ -1,4 +1,4 @@
-# Venubok — Full Reference
+# Venubok: Full Reference
 
 > Slot-based booking calendar, split-payment ledger, staff cash reconciliation, expense tracking, and branded PDF invoices for event venues, banquet halls, lawns, marquees, resorts, and private spaces.
 
@@ -91,14 +91,14 @@ Annual billing includes 2 months free.
 | Payments, expenses, dashboard | Included | Included | Included |
 | Standard invoice PDF | Included | Included | Included |
 | Manual WhatsApp send (wa.me) | Included | Included | Included |
-| Custom invoice themes and branding | — | Included | Included |
-| Staff payment ledger and monthly settlement | — | Included | Included |
-| Reports and CSV export | — | Included | Included |
-| Recurring expenses and bill uploads | — | Included | Included |
-| Activity log, roles and permissions | — | Included | Included |
-| Combined calendar across properties | — | Included | Included |
-| Automated WhatsApp messages | — | Included | Included |
-| Priority support and data export | — | — | Included |
+| Custom invoice themes and branding | - | Included | Included |
+| Staff payment ledger and monthly settlement | - | Included | Included |
+| Reports and CSV export | - | Included | Included |
+| Recurring expenses and bill uploads | - | Included | Included |
+| Activity log, roles and permissions | - | Included | Included |
+| Combined calendar across properties | - | Included | Included |
+| Automated WhatsApp messages | - | Included | Included |
+| Priority support and data export | - | - | Included |
 
 Direct plan registration links:
 - Starter (Monthly): https://app.venubok.me/auth/register?plan=starter&billing=monthly
@@ -115,16 +115,16 @@ Direct plan registration links:
 ### Bookings & Calendar
 
 **How do morning, evening, and full-day slots prevent double bookings?**  
-Each booking is assigned to a specific date and time slot—morning, evening, or full day—with built-in conflict checks so overlapping shifts on the same property cannot be double-booked.
+Each booking is assigned to a specific date and time slot (morning, evening, or full day) with built-in conflict checks so overlapping shifts on the same property cannot be double-booked.
 
 **Can I manage multiple properties or event venues from one login?**  
-Yes. Venubok supports lawns, banquet halls, marquees, resorts, and private venues—you can switch between properties inside one workspace and view bookings across venues on a combined calendar.
+Yes. Venubok supports lawns, banquet halls, marquees, resorts, and private venues. You can switch between properties inside one workspace and view bookings across venues on a combined calendar.
 
 **Can I attach extra services like BBQ or generator backup to a booking?**  
 Yes. Your property add-on catalog lets you add itemized extras with quantities and unit pricing directly to a booking and its invoice.
 
 **Can I set weekend surcharges, security deposits, and cancellation refund rules?**  
-Yes. Configure weekend surcharge percentages, cleaning fees, security deposits, minimum booking notice, auto-confirm, and cancellation cutoff/refund rules per venue—with full or custom partial refunds reflected directly in your ledger.
+Yes. Configure weekend surcharge percentages, cleaning fees, security deposits, minimum booking notice, auto-confirm, and cancellation cutoff/refund rules per venue, with full or custom partial refunds reflected directly in your ledger.
 
 ### Payments & Cash Ledger
 

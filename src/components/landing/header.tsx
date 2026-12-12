@@ -160,7 +160,7 @@ export function HeroSection() {
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-[#4B5563] sm:mt-5 sm:text-lg">
               Manage morning, evening, and full-day bookings across lawns,
-              banquet halls, and event venues—track cash or bank advances and
+              banquet halls, and event venues, track cash or bank advances, and
               close monthly staff accounts in one place.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
@@ -358,7 +358,7 @@ export function HeroSection() {
               <div
                 role="tablist"
                 aria-label="Booking status filter"
-                className="mb-3 flex items-center gap-2 overflow-x-auto pb-1 md:hidden"
+                className="mb-3 grid grid-cols-3 gap-1.5 md:hidden"
               >
                 {filteredColumns.map((col) => {
                   const isSelected = mobileStatus === col.status;
@@ -370,17 +370,17 @@ export function HeroSection() {
                       aria-selected={isSelected}
                       aria-controls={`status-col-${col.status.toLowerCase()}`}
                       onClick={() => setMobileStatus(col.status)}
-                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${isSelected
+                      className={`inline-flex min-h-[36px] min-w-0 items-center justify-center gap-1 rounded-full px-2 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${isSelected
                           ? "bg-[#0F7A6E] text-white"
                           : "border border-[#E5E7EB] bg-white text-[#4B5563]"
                         }`}
                     >
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${isSelected ? "bg-white" : col.dot
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${isSelected ? "bg-white" : col.dot
                           }`}
                       />
-                      <span>{col.status}</span>
-                      <span className={`tabular-nums ${isSelected ? "text-white" : "text-[#6B7280]"}`}>
+                      <span className="truncate">{col.status}</span>
+                      <span className={`shrink-0 tabular-nums ${isSelected ? "text-white" : "text-[#6B7280]"}`}>
                         {col.count}
                       </span>
                     </button>
@@ -469,13 +469,13 @@ export function HeroSection() {
               <div className="mt-4 space-y-2 sm:hidden">
                 {[
                   {
-                    entry: "Advance Payment — Morning Slot",
+                    entry: "Advance Payment: Morning Slot",
                     meta: "Caretaker · Cash",
                     amount: "+PKR 45,000",
                     positive: true,
                   },
                   {
-                    entry: "Balance Payment — Full-Day Stay",
+                    entry: "Balance Payment: Full-Day Stay",
                     meta: "Owner · Bank transfer",
                     amount: "+PKR 80,000",
                     positive: true,
@@ -516,13 +516,13 @@ export function HeroSection() {
                   </thead>
                   <tbody className="divide-y divide-[#F3F4F6] text-[#111827]">
                     <tr>
-                      <td className="px-4 py-2.5 font-medium">Advance Payment — Morning Slot</td>
+                      <td className="px-4 py-2.5 font-medium">Advance Payment: Morning Slot</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Caretaker</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Cash</td>
                       <td className="px-4 py-2.5 text-right font-mono tabular-nums text-[#0F7A6E]">+PKR 45,000</td>
                     </tr>
                     <tr>
-                      <td className="px-4 py-2.5 font-medium">Balance Payment — Full-Day Stay</td>
+                      <td className="px-4 py-2.5 font-medium">Balance Payment: Full-Day Stay</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Owner</td>
                       <td className="px-4 py-2.5 text-[#4B5563]">Bank transfer</td>
                       <td className="px-4 py-2.5 text-right font-mono tabular-nums text-[#0F7A6E]">+PKR 80,000</td>

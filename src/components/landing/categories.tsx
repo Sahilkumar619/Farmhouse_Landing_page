@@ -149,7 +149,7 @@ export function FeaturesSection() {
 
         {/* 3 Editorial Cards */}
         <div className="mt-4 grid gap-5 md:mt-10 md:grid-cols-3">
-          {/* Card 01 — Teal Accent Stage */}
+          {/* Card 01: Teal Accent Stage */}
           <a
             id="feature-card-panel-0"
             href={`${import.meta.env.BASE_URL}features/booking-calendar/`}
@@ -203,7 +203,7 @@ export function FeaturesSection() {
             </div>
           </a>
 
-          {/* Card 02 — Deep Pine / Charcoal Stage */}
+          {/* Card 02: Deep Pine / Charcoal Stage */}
           <a
             id="feature-card-panel-1"
             href={`${import.meta.env.BASE_URL}features/cash-ledger-and-expenses/`}
@@ -229,12 +229,6 @@ export function FeaturesSection() {
                     -PKR 68,500
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-white/70">Transferred to owner</span>
-                  <span className="font-mono tabular-nums font-semibold text-white">
-                    PKR 150,000
-                  </span>
-                </div>
               </div>
 
               <div className="border-t border-white/15 pt-3">
@@ -242,6 +236,12 @@ export function FeaturesSection() {
                 <p className="mt-1 font-mono tabular-nums text-2xl font-semibold tracking-tight text-[#5EEAD4]">
                   PKR 351,500
                 </p>
+                <div className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2 text-xs">
+                  <span className="text-white/70">Transferred to owner</span>
+                  <span className="font-mono tabular-nums font-semibold text-white">
+                    PKR 150,000
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -263,7 +263,7 @@ export function FeaturesSection() {
             </div>
           </a>
 
-          {/* Card 03 — Soft Teal Mist Stage */}
+          {/* Card 03: Soft Teal Mist Stage */}
           <a
             id="feature-card-panel-2"
             href={`${import.meta.env.BASE_URL}features/guest-invoices/`}
@@ -341,7 +341,7 @@ export function FeaturesSection() {
         </div>
 
         {/* Mobile Dot Indicators */}
-        <div className="mt-3 flex items-center justify-center gap-1.5 md:hidden">
+        <div className="mt-1 flex items-center justify-center gap-0 md:hidden">
           {showcaseTabs.map((label, idx) => (
             <button
               key={label}
@@ -349,10 +349,15 @@ export function FeaturesSection() {
               aria-label={`Show ${label}`}
               aria-pressed={activeCard === idx}
               onClick={() => setActiveCard(idx)}
-              className={`h-1.5 rounded-full transition-[width,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2 ${
-                activeCard === idx ? "w-5 bg-[#16a394]" : "w-1.5 bg-[#D1D5DB]"
-              }`}
-            />
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A6E] focus-visible:ring-offset-2"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-1.5 rounded-full transition-[width,background-color] ${
+                  activeCard === idx ? "w-5 bg-[#16a394]" : "w-1.5 bg-[#D1D5DB]"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

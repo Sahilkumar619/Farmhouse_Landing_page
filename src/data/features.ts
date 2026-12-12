@@ -42,12 +42,12 @@ export const FEATURE_PAGES: FeaturePageData[] = [
     shortTitle: "Booking Calendar & Add-ons",
     navDescription: "Slots, conflict checks, add-ons, multi-property view",
     categoryTag: "01 · Bookings & Calendar",
-    metaTitle: "Slot-Based Booking Calendar & Add-ons — Venubok",
+    metaTitle: "Slot-Based Booking Calendar & Add-ons | Venubok",
     metaDescription:
       "Manage morning, evening, and full-day venue slots across month, week, and day views with double-booking checks, itemized add-ons, and a combined multi-property calendar.",
     heroHeadline: "Eliminate double bookings across every shift and venue",
     heroSubheadline:
-      "Schedule morning, evening, and full-day stays across lawns, banquet halls, and event spaces—with automatic overlap blocking, itemized add-ons, and a combined multi-property calendar.",
+      "Schedule morning, evening, and full-day stays across lawns, banquet halls, and event spaces, with automatic overlap blocking, itemized add-ons, and a combined multi-property calendar.",
     availabilityLabel: "Core scheduling in Starter · Combined calendar in Pro & Business",
     planBadges: ["Starter", "Pro", "Business"],
     deepDives: [
@@ -64,7 +64,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
       {
         eyebrow: "Zero conflicts",
         heading: "Automatic double-booking protection",
-        body: "Venubok checks overlapping shifts on the same property before a booking is saved—blocking full-day stays when an evening shift is taken and vice versa.",
+        body: "Venubok checks overlapping shifts on the same property before a booking is saved, blocking full-day stays when an evening shift is taken and vice versa.",
         bullets: [
           "Full-day bookings block Morning and Evening on the same date",
           "Clear conflict warnings prevent accidental overlaps from staff members",
@@ -127,12 +127,12 @@ export const FEATURE_PAGES: FeaturePageData[] = [
     shortTitle: "Pricing Rules & Cancellation Policies",
     navDescription: "Weekend surcharges, deposits, notice rules & refunds",
     categoryTag: "02 · Pricing & Policies",
-    metaTitle: "Venue Pricing Rules & Cancellation Policies — Venubok",
+    metaTitle: "Venue Pricing Rules & Cancellation Policies | Venubok",
     metaDescription:
       "Configure weekend surcharge percentages, cleaning fees, security deposits, minimum notice hours, auto-confirm, and cancellation cutoff refunds per property.",
     heroHeadline: "Automate weekend rates, deposits, and fair refund rules",
     heroSubheadline:
-      "Define weekend surcharges, cleaning fees, security deposits, minimum booking notice, and cancellation cutoff rules once per property—with full or custom partial refunds synced straight to your ledger.",
+      "Define weekend surcharges, cleaning fees, security deposits, minimum booking notice, and cancellation cutoff rules once per property, with full or custom partial refunds synced straight to your ledger.",
     availabilityLabel: "Included across Starter, Pro & Business",
     planBadges: ["Starter", "Pro", "Business"],
     deepDives: [
@@ -169,7 +169,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
       {
         eyebrow: "Ledger-synced refunds",
         heading: "Full or custom partial refunds",
-        body: "When an event cancels, process a full refund or pick 25%, 50%, 75%, or a custom PKR amount—automatically synced with booking balances and staff cash.",
+        body: "When an event cancels, process a full refund or pick 25%, 50%, 75%, or a custom PKR amount, automatically synced with booking balances and staff cash.",
         bullets: [
           "One-click Full refund or quick-fill partial percentages (25%, 50%, 75%)",
           "Custom manual refund amounts validated against advances collected",
@@ -194,7 +194,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
       },
       {
         q: "How do partial refunds work when a guest cancels a booking?",
-        a: "In the cancellation modal you can issue a full refund of the advance collected, pick a preset percentage (25%, 50%, 75%), or enter a custom refund amount—and Venubok records the refund transaction automatically.",
+        a: "In the cancellation modal you can issue a full refund of the advance collected, pick a preset percentage (25%, 50%, 75%), or enter a custom refund amount, and Venubok records the refund transaction automatically.",
       },
       {
         q: "What happens to a cancelled booking's slot and customer history?",
@@ -212,7 +212,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
     shortTitle: "Cash Ledger, Expenses & Settlements",
     navDescription: "Split payments, caretaker settlements, bills & exports",
     categoryTag: "03 · Money & Ledger",
-    metaTitle: "Split-Payment Ledger, Caretaker Settlements & Expenses — Venubok",
+    metaTitle: "Split-Payment Ledger, Caretaker Settlements & Expenses | Venubok",
     metaDescription:
       "Track cash, bank, and online advances, attribute every payment to the collector, log expenses with receipt uploads and recurring bills, and close monthly staff settlements.",
     heroHeadline: "Account for every rupee between bookings, bills, and staff",
@@ -234,7 +234,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
       {
         eyebrow: "Collector attribution",
         heading: "Know who holds what cash",
-        body: "Every payment records which team member—owner, manager, or caretaker—actually received the funds so nothing disappears between handoffs.",
+        body: "Every payment records which team member (owner, manager, or caretaker) actually received the funds so nothing disappears between handoffs.",
         bullets: [
           "Clear net held-cash balances broken down per collector",
           "Separates direct owner bank transfers from on-site caretaker cash collections",
@@ -297,7 +297,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
     shortTitle: "Branded Guest Invoices",
     navDescription: "4 templates, custom terms, PDF download & share links",
     categoryTag: "04 · Branded Invoices",
-    metaTitle: "Branded Guest Invoices & Shareable Links — Venubok",
+    metaTitle: "Branded Guest Invoices & Shareable Links | Venubok",
     metaDescription:
       "Generate branded venue invoices with Classic, Modern, Minimal, and Bold templates, custom blocks, property terms presets, PDF downloads, and phone-friendly public guest links.",
     heroHeadline: "Send branded guest invoices that look clear on any phone",
@@ -309,7 +309,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
       {
         eyebrow: "4 ready-made themes",
         heading: "Classic, Modern, Minimal, and Bold",
-        body: "Switch visual layouts in seconds without fighting Word templates—each designed cleanly for event venues, lawns, and banquet bookings.",
+        body: "Switch visual layouts in seconds without fighting Word templates. Each layout is designed cleanly for event venues, lawns, and banquet bookings.",
         bullets: [
           "Instant preview before sending to guests",
           "Pro & Business unlock custom theme selection and layout block controls",
@@ -341,7 +341,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
         heading: "One-click server-rendered PDF export",
         body: "Download crisp A4-ready PDFs for guests who need printed receipts, corporate event approvals, or your internal filing.",
         bullets: [
-          "Clear line-item math with tabular totals—no rounding errors",
+          "Clear line-item math with tabular totals and no rounding errors",
           "Shows Draft, Sent, Paid, and Overdue invoice states",
           "Consistent layout between web preview and downloaded PDF",
         ],
@@ -382,7 +382,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
     shortTitle: "Staff Payroll & Property Inventory",
     navDescription: "Booking crew assignments, salary tracking & asset conditions",
     categoryTag: "05 · Crew & Inventory",
-    metaTitle: "Operational Staff Payroll, Booking Assignments & Inventory — Venubok",
+    metaTitle: "Operational Staff Payroll, Booking Assignments & Inventory | Venubok",
     metaDescription:
       "Manage caretakers, cooks, drivers, and cleaners with Fixed, Daily, or Per-Booking salaries, assign staff to bookings, track monthly payouts, and monitor property inventory conditions.",
     heroHeadline: "Coordinate event crews, staff payroll, and venue assets",
@@ -424,7 +424,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
       {
         eyebrow: "Asset tracking",
         heading: "Property inventory quantities & conditions",
-        body: "Log venue assets—backup generators, seating, tents, lighting, and kitchen gear—alongside quantities, purchase dates, costs, and live condition.",
+        body: "Log venue assets (backup generators, seating, tents, lighting, and kitchen gear) alongside quantities, purchase dates, costs, and live condition.",
         bullets: [
           "Track condition statuses: Good, Damaged, Lost, and Under repair",
           "Record purchase date, unit count, and purchase cost for asset accountability",
@@ -445,7 +445,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
     faqs: [
       {
         q: "How is the operational Staff roster different from Workspace Users?",
-        a: "Workspace Users are team accounts that log in to Venubok (limited to 2, 6, or 25 seats by plan). Operational Staff are your on-site venue crew—caretakers, cooks, drivers, and cleaners—who can be assigned to bookings and tracked for Fixed, Daily, or Per-booking payroll even if they never log in.",
+        a: "Workspace Users are team accounts that log in to Venubok (limited to 2, 6, or 25 seats by plan). Operational Staff are your on-site venue crew (caretakers, cooks, drivers, and cleaners) who can be assigned to bookings and tracked for Fixed, Daily, or Per-booking payroll even if they never log in.",
       },
       {
         q: "What salary structures are supported for venue staff?",
@@ -467,7 +467,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
     shortTitle: "WhatsApp, Analytics & Daily Reminders",
     navDescription: "Automated WhatsApp, occupancy, 6-month trends & alerts",
     categoryTag: "06 · Growth & Alerts",
-    metaTitle: "Automated WhatsApp, Occupancy Analytics & Daily Reminders — Venubok",
+    metaTitle: "Automated WhatsApp, Occupancy Analytics & Daily Reminders | Venubok",
     metaDescription:
       "Send automated WhatsApp booking messages, monitor monthly occupancy, slot revenue, expense breakdowns, and 6-month profit trends, plus get in-app notifications and daily 8:00 AM reminders.",
     heroHeadline: "Turn booking data into profit insight and timely reminders",
@@ -509,7 +509,7 @@ export const FEATURE_PAGES: FeaturePageData[] = [
       {
         eyebrow: "Notifications & reminders",
         heading: "In-app notification center, push & 8:00 AM cron",
-        body: "Never walk into a shift unprepared—team members get instant in-app bell notifications, optional browser/PWA push alerts, and automated morning reminders.",
+        body: "Never walk into a shift unprepared: team members get instant in-app bell notifications, optional browser/PWA push alerts, and automated morning reminders.",
         bullets: [
           "In-app notification bell with read/unread state and deep links to bookings",
           "Web push notifications & installable PWA support across desktop and mobile",

@@ -108,7 +108,7 @@ export function WorkflowSection() {
           <div className="md:col-span-5">
             <p className="text-sm leading-relaxed text-[#4B5563] sm:text-[15px]">
               Bookings, payments, invoices, guest messages, staff payroll, venue
-              inventory, and analytics—built around how lawns, banquet halls,
+              inventory, and analytics, built around how lawns, banquet halls,
               and event spaces actually work.
             </p>
           </div>
@@ -293,7 +293,7 @@ export function WorkflowSection() {
               </h3>
               <p className="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
                 Set weekend surcharges, cleaning fees, security deposits,
-                minimum notice, and auto-confirm—with cutoff rules and full or
+                minimum notice, and auto-confirm, with cutoff rules and full or
                 partial refunds synced to your ledger.
               </p>
               <a
@@ -341,7 +341,7 @@ export function WorkflowSection() {
               </h3>
               <p className="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
                 Assign caretakers, cooks, drivers, and cleaners to bookings with
-                fixed, daily, or per-booking pay—and track venue equipment
+                fixed, daily, or per-booking pay, and track venue equipment
                 quantities, costs, and condition.
               </p>
               <a
@@ -387,7 +387,7 @@ export function WorkflowSection() {
               </h3>
               <p className="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
                 See slot occupancy rates, Morning vs. Evening revenue, expense
-                breakdowns, and 6-month profit trends—plus an in-app notification
+                breakdowns, and 6-month profit trends, plus an in-app notification
                 center and daily morning reminders.
               </p>
               <a

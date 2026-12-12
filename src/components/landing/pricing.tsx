@@ -333,7 +333,7 @@ export function PricingSection() {
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
               Configure properties, base slot rates, add-ons, and staff roles in
-              minutes—works on desktop and installable mobile PWA.
+              minutes. Works on desktop and installable mobile PWA.
             </p>
           </div>
           <div>

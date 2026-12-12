@@ -42,7 +42,7 @@ export const SOLUTION_PAGES: SolutionPageData[] = [
     recommendedPlan: "Pro or Business",
     recommendedSummary:
       "Recommended for busy halls managing multiple halls, staff collections, and automated WhatsApp updates.",
-    metaTitle: "Banquet Hall & Marquee Management Software — Venubok",
+    metaTitle: "Banquet Hall & Marquee Management Software | Venubok",
     metaDescription:
       "Manage lunch and dinner hall shifts, split bayana advances, booking crew assignments, and branded guest invoices for banquet halls and marquees.",
     heroHeadline: "Run lunch and dinner hall shifts without diary mix-ups",
@@ -75,7 +75,7 @@ export const SOLUTION_PAGES: SolutionPageData[] = [
       {
         eyebrow: "02 · Advance & balance ledger",
         heading: "Track bayana cash vs. bank transfers",
-        body: "Know whether an installment went to the owner's bank or was collected in cash by your hall manager—ready for monthly settlement.",
+        body: "Know whether an installment went to the owner's bank or was collected in cash by your hall manager, ready for monthly settlement.",
         featureSlug: "cash-ledger-and-expenses",
       },
       {
@@ -114,12 +114,12 @@ export const SOLUTION_PAGES: SolutionPageData[] = [
     recommendedPlan: "Starter or Pro",
     recommendedSummary:
       "Ideal for single lawns starting out on Starter or growing venues needing caretaker cash settlements on Pro.",
-    metaTitle: "Event Lawn & Garden Booking Software — Venubok",
+    metaTitle: "Event Lawn & Garden Booking Software | Venubok",
     metaDescription:
       "Manage morning, evening, and full-day stays with weekend surcharges, security deposits, cancellation refund rules, caretaker cash settlements, and lawn inventory.",
     heroHeadline: "Keep weekend bookings, caretaker cash, and lawn gear in sync",
     heroSubheadline:
-      "Built for event lawns, private gardens, and retreats hosting morning picnics, evening gatherings, and full-day stays—with dynamic weekend pricing, security deposits, and morning reminders.",
+      "Built for event lawns, private gardens, and retreats hosting morning picnics, evening gatherings, and full-day stays, with dynamic weekend pricing, security deposits, and morning reminders.",
     painPoints: [
       {
         title: "Weekday vs. weekend pricing errors",
@@ -186,7 +186,7 @@ export const SOLUTION_PAGES: SolutionPageData[] = [
     recommendedPlan: "Pro (3 venues) or Business (10 venues)",
     recommendedSummary:
       "Built for operators managing 2 to 10 lawns, halls, or event spaces with multiple staff teams and centralized oversight.",
-    metaTitle: "Multi-Venue Booking & Portfolio Operations Software — Venubok",
+    metaTitle: "Multi-Venue Booking & Portfolio Operations Software | Venubok",
     metaDescription:
       "Manage 3 to 10 venues in one workspace with a combined global calendar, property-scoped staff roles, owner activity logs, consolidated cashbooks, and 6-month profit analytics.",
     heroHeadline: "Oversee 2 to 10 venues and every team member from one login",
@@ -238,7 +238,7 @@ export const SOLUTION_PAGES: SolutionPageData[] = [
     faqs: [
       {
         q: "How many venues and staff seats can a multi-venue workspace hold?",
-        a: "Pro supports up to 3 properties and 6 users (owner + staff), while Business scales up to 10 properties and 25 users—plus priority support and data exports.",
+        a: "Pro supports up to 3 properties and 6 users (owner + staff), while Business scales up to 10 properties and 25 users, plus priority support and data exports.",
       },
       {
         q: "Can I restrict a manager or caretaker to only view their assigned venue?",
